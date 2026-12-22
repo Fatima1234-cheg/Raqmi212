@@ -3,12 +3,8 @@
 /.pnp
 .pnp.*
 
-# next.js
-/.next/
-/out/
-next-env.d.ts
-
-# production
+# build output
+/dist
 /build
 
 # misc
@@ -32,3 +28,6 @@ yarn-error.log*
 .vscode/*
 !.vscode/extensions.json
 .idea
+
+# vercel
+.vercel

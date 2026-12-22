@@ -11,6 +11,8 @@ const config: Config = {
         steel: "#397D98",
         light: "#A8C7D5",
         cold: "#F0F3F5",
+        cyan: "#5FE0FF",
+        accent: "#22C3F0",
       },
       fontFamily: {
         montserrat: ["var(--font-montserrat)", "system-ui", "sans-serif"],

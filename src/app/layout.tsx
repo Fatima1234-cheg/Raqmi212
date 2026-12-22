@@ -1,5 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Montserrat } from "next/font/google";
+import { Footer } from "@/components/layout/Footer";
+import { Navbar } from "@/components/layout/Navbar";
+import { PageTransition } from "@/components/layout/PageTransition";
+import { Preloader } from "@/components/layout/Preloader";
+import { ScrollProgress } from "@/components/ui/ScrollProgress";
 import "./globals.css";
 
 const montserrat = Montserrat({
@@ -70,7 +75,21 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${montserrat.variable} ${inter.variable}`}>
-      <body className="min-h-screen bg-night antialiased">{children}</body>
+      <body className="min-h-screen bg-night antialiased">
+        <Preloader />
+        <ScrollProgress />
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-6 focus:top-6 focus:z-[300] focus:rounded-full focus:bg-[#5FE0FF] focus:px-5 focus:py-3 focus:font-montserrat focus:text-[12px] focus:font-semibold focus:uppercase focus:tracking-[0.16em] focus:text-night"
+        >
+          Skip to content
+        </a>
+        <Navbar />
+        <PageTransition>
+          <main id="main">{children}</main>
+        </PageTransition>
+        <Footer />
+      </body>
     </html>
   );
 }

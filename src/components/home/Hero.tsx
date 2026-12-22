@@ -52,36 +52,114 @@ function Waves({ animate }: { animate: boolean }) {
   );
 }
 
-/** Floating service labels orbiting the hero copy. */
-function FloatingChips({ animate }: { animate: boolean }) {
+/**
+ * 5 services flottants répartis :
+ *  - 2 à GAUCHE  (Web, Design)
+ *  - 3 à DROITE  (Social Media, Invitations, Business Cards)
+ * Chaque chip a sa propre dérive (x/y), sa durée et son délai.
+ */
+function FloatingServices({ animate }: { animate: boolean }) {
   const { pick } = useI18n();
-  const chips = [
-    { label: pick(services[0].title), top: "18%", side: "right-[4%]", delay: 0.6 },
-    { label: pick(services[2].title), top: "52%", side: "right-[10%]", delay: 0.8 },
-    { label: pick(services[3].title), top: "78%", side: "right-[2%]", delay: 1 },
+
+  // positions : top + side (left/right) + dérive
+  const layout = [
+    // --- 2 à GAUCHE ---
+    {
+      index: 0,
+      top: "16%",
+      left: "3%",
+      driftY: [0, -14, 0],
+      driftX: [0, 8, 0],
+      duration: 10,
+      delay: 0.15,
+    },
+    {
+      index: 1,
+      top: "58%",
+      left: "8%",
+      driftY: [0, 12, 0],
+      driftX: [0, -6, 0],
+      duration: 12,
+      delay: 0.3,
+    },
+    // --- 3 à DROITE ---
+    {
+      index: 2,
+      top: "15%",
+      right: "4%",
+      driftY: [0, -10, 0],
+      driftX: [0, 6, 0],
+      duration: 9,
+      delay: 0.2,
+    },
+    {
+      index: 3,
+      top: "46%",
+      right: "8%",
+      driftY: [0, 14, 0],
+      driftX: [0, -8, 0],
+      duration: 11,
+      delay: 0.4,
+    },
+    {
+      index: 4,
+      top: "80%",
+      right: "3%",
+      driftY: [0, -8, 0],
+      driftX: [0, 5, 0],
+      duration: 13,
+      delay: 0.55,
+    },
   ];
 
+  const featured = [0, 1, 2, 3, 4].map((i) => services[i]).filter(Boolean);
+
   return (
-    <div className="pointer-events-none absolute inset-0 hidden xl:block" aria-hidden="true">
-      {chips.map((chip) => (
-        <motion.span
-          key={chip.label}
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: chip.delay, duration: 0.7 }}
-          style={{ top: chip.top }}
-          className={`absolute ${chip.side}`}
-        >
-          <span
-            className={`glass inline-flex items-center gap-2 rounded-full px-4 py-2 font-display text-[11px] font-semibold uppercase tracking-[0.14em] text-cool/80 ${
-              animate ? "animate-float" : ""
-            }`}
+    <div
+      className="pointer-events-none absolute inset-0 hidden lg:block"
+      aria-hidden="true"
+    >
+      {featured.map((service, i) => {
+        const cfg = layout[i] ?? layout[0];
+        return (
+          <motion.div
+            key={service.slug ?? i}
+            className="absolute"
+            style={{
+              top: cfg.top,
+              ...(cfg.left ? { left: cfg.left } : {}),
+              ...(cfg.right ? { right: cfg.right } : {}),
+            }}
+            initial={animate ? { opacity: 0, scale: 0.92, y: 12 } : false}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{
+              duration: 0.8,
+              delay: cfg.delay,
+              ease: [0.16, 1, 0.3, 1],
+            }}
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-electric" />
-            {chip.label}
-          </span>
-        </motion.span>
-      ))}
+            <motion.span
+              className="glass group inline-flex items-center gap-2 rounded-full px-4 py-2 font-display text-[11px] font-semibold uppercase tracking-[0.14em] text-cool/85 shadow-[0_0_0_1px_rgba(255,255,255,0.04),0_8px_30px_-12px_rgba(56,225,255,0.35)]"
+              animate={
+                animate
+                  ? { y: cfg.driftY, x: cfg.driftX }
+                  : undefined
+              }
+              transition={{
+                duration: cfg.duration,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+            >
+              <span className="relative flex h-1.5 w-1.5">
+                <span className="absolute inline-flex h-full w-full rounded-full bg-electric opacity-70 animate-ping" />
+                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-electric" />
+              </span>
+              {pick(service.title)}
+            </motion.span>
+          </motion.div>
+        );
+      })}
     </div>
   );
 }
@@ -98,7 +176,7 @@ export function Hero() {
     <section className="relative isolate flex min-h-[100svh] items-center overflow-hidden pt-[var(--nav-h)]">
       <Waves animate={animate} />
       <MoroccanPattern className="pointer-events-none absolute inset-0 opacity-[0.045]" />
-      <FloatingChips animate={animate} />
+      <FloatingServices animate={animate} />
 
       <div className="shell relative z-10 py-20">
         <motion.div
@@ -140,6 +218,8 @@ export function Hero() {
           </span>
         </h1>
 
+     
+
         <motion.p
           dir="rtl"
           lang="ar"
@@ -177,15 +257,6 @@ export function Hero() {
         </motion.div>
       </div>
 
-      {/* Scroll indicator */}
-      <div className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 sm:flex">
-        <span className="font-display text-[10px] font-semibold uppercase tracking-label text-lightblue/50">
-          {t.common.scroll}
-        </span>
-        <span className="relative grid h-9 w-[22px] place-items-start rounded-full border border-lightblue/25 pt-1.5">
-          <span className="h-2 w-1 rounded-full bg-electric animate-scroll-dot" />
-        </span>
-      </div>
 
       <span className="sr-only">
         <Link to="/contact">{site.email}</Link>

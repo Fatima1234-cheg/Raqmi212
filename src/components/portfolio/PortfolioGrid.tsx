@@ -1,4 +1,5 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
+import { useSearchParams } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Info } from "lucide-react";
 import { ProjectCard } from "./ProjectCard";
@@ -9,20 +10,34 @@ import {
 } from "@/data/projects";
 import { useI18n } from "@/i18n/LanguageProvider";
 
-/** Asymmetric layout pattern applied across the 12-column grid. */
 const layoutPattern = [
   { className: "lg:col-span-7", size: "wide" as const },
   { className: "lg:col-span-5", size: "tall" as const },
-  { className: "lg:col-span-5", size: "tall" as const },
-  { className: "lg:col-span-7", size: "wide" as const },
-  { className: "lg:col-span-6", size: "square" as const },
-  { className: "lg:col-span-6", size: "square" as const },
+  { className: "lg:col-span-6", size: "tall" as const },
+  { className: "lg:col-span-6", size: "wide" as const },
+  { className: "lg:col-span-5", size: "square" as const },
+  { className: "lg:col-span-7", size: "square" as const },
 ];
 
 export function PortfolioGrid() {
   const { t } = useI18n();
-  const [filter, setFilter] = useState<ProjectFilter>("all");
+  const [searchParams, setSearchParams] = useSearchParams();
   const reduce = useReducedMotion();
+
+  const categoryParam = searchParams.get("category") as ProjectFilter | null;
+  const filter: ProjectFilter =
+    categoryParam && projectFilters.includes(categoryParam)
+      ? categoryParam
+      : "all";
+
+  const setFilter = (next: ProjectFilter) => {
+    if (next === "all") {
+      searchParams.delete("category");
+    } else {
+      searchParams.set("category", next);
+    }
+    setSearchParams(searchParams, { replace: true });
+  };
 
   const visible = useMemo(
     () =>
@@ -91,7 +106,11 @@ export function PortfolioGrid() {
                   transition={{ duration: 0.35 }}
                   className={pattern.className}
                 >
-                  <ProjectCard project={project} size={pattern.size} priority={index < 2} />
+                  <ProjectCard
+                    project={project}
+                    size={pattern.size}
+                    priority={index < 2}
+                  />
                 </motion.div>
               );
             })}
@@ -101,12 +120,17 @@ export function PortfolioGrid() {
 
       {hasHiddenInFilter ? (
         <div className="glass mt-12 flex items-start gap-4 rounded-3xl p-6">
-          <Info className="mt-0.5 h-5 w-5 shrink-0 text-electric" aria-hidden="true" />
+          <Info
+            className="mt-0.5 h-5 w-5 shrink-0 text-electric"
+            aria-hidden="true"
+          />
           <div>
             <p className="font-display text-sm font-semibold text-cool">
               {t.portfolio.emptyTitle}
             </p>
-            <p className="mt-1 text-sm text-lightblue/70">{t.portfolio.emptyText}</p>
+            <p className="mt-1 text-sm text-lightblue/70">
+              {t.portfolio.emptyText}
+            </p>
           </div>
         </div>
       ) : null}

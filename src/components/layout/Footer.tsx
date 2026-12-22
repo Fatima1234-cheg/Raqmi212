@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowUp, Instagram, Mail } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
+import { FaFacebook, FaTiktok } from "react-icons/fa6";
 import { MoroccanPattern } from "@/components/ui/MoroccanPattern";
 import { NAV_ITEMS, mailtoLink, site } from "@/data/site";
 import { services } from "@/data/services";
@@ -75,6 +76,28 @@ export function Footer() {
                 >
                   <Instagram className="h-4 w-4 text-electric" aria-hidden="true" />
                   {site.instagramHandle}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={site.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-sm text-lightblue/75 transition-colors hover:text-cool"
+                >
+                  <FaFacebook className="h-4 w-4 text-electric" aria-hidden="true" />
+                  Facebook
+                </a>
+              </li>
+              <li>
+                <a
+                  href={site.tiktok}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-sm text-lightblue/75 transition-colors hover:text-cool"
+                >
+                  <FaTiktok className="h-4 w-4 text-electric" aria-hidden="true" />
+                  TikTok
                 </a>
               </li>
             </ul>

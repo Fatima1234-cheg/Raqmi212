@@ -1,303 +1,344 @@
-"use client";
-
-import { useEffect, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { AlertCircle, CheckCircle2, ChevronDown, Loader2, Send } from "lucide-react";
-import { EASE } from "@/lib/motion";
-import { site } from "@/lib/site";
+import { AlertTriangle, CheckCircle2, Loader2, Mail, Send } from "lucide-react";
 import { services } from "@/data/services";
+import { mailtoLink, site } from "@/data/site";
+import { useI18n } from "@/i18n/LanguageProvider";
 
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+type Status = "idle" | "sending" | "success" | "error" | "fallback";
 
-const selectOptions = [...services.map((service) => service.title), "Other / Not sure yet"];
-
-type FormValues = {
+type Values = {
   name: string;
   email: string;
+  business: string;
   service: string;
+  budget: string;
   message: string;
 };
 
-type FormErrors = Partial<Record<keyof FormValues, string>>;
+const EMPTY: Values = {
+  name: "",
+  email: "",
+  business: "",
+  service: "",
+  budget: "",
+  message: "",
+};
 
-type Status = "idle" | "loading" | "success" | "error";
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-const emptyValues: FormValues = { name: "", email: "", service: "", message: "" };
-
-function validate(values: FormValues): FormErrors {
-  const errors: FormErrors = {};
-  if (values.name.trim().length < 2) errors.name = "Please enter your full name.";
-  if (!EMAIL_PATTERN.test(values.email.trim()))
-    errors.email = "Please enter a valid email address.";
-  if (!values.service) errors.service = "Please choose a service.";
-  if (values.message.trim().length < 20)
-    errors.message = "Please describe your project (20 characters minimum).";
-  return errors;
-}
-
-const fieldBase =
-  "w-full border bg-deep/25 px-4 py-3.5 text-[14px] text-cold outline-none transition-colors duration-300 placeholder:text-light/30 focus:border-cyan/70 focus:bg-deep/40";
-
-function FieldError({ id, message }: { id: string; message?: string }) {
-  if (!message) return null;
-  return (
-    <p id={id} role="alert" className="mt-2 flex items-center gap-2 text-[12px] text-[#FF9C8A]">
-      <AlertCircle className="h-3.5 w-3.5 shrink-0" />
-      {message}
-    </p>
-  );
+/**
+ * Real delivery provider, read from environment variables.
+ * - Formspree:  VITE_FORMSPREE_FORM_ID
+ * - Web3Forms:  VITE_WEB3FORMS_ACCESS_KEY
+ * When none is configured the form never claims success: it shows a clearly
+ * labelled email fallback instead.
+ */
+function getProvider():
+  | { kind: "formspree"; id: string }
+  | { kind: "web3forms"; key: string }
+  | null {
+  const formspree = import.meta.env.VITE_FORMSPREE_FORM_ID?.trim();
+  if (formspree) return { kind: "formspree", id: formspree };
+  const web3forms = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY?.trim();
+  if (web3forms) return { kind: "web3forms", key: web3forms };
+  return null;
 }
 
 export function ContactForm() {
-  const searchParams = useSearchParams();
-  const [values, setValues] = useState<FormValues>(emptyValues);
-  const [errors, setErrors] = useState<FormErrors>({});
+  const { t, pick } = useI18n();
+  const [values, setValues] = useState<Values>(EMPTY);
+  const [errors, setErrors] = useState<Partial<Record<keyof Values, string>>>({});
   const [status, setStatus] = useState<Status>("idle");
-  const [feedback, setFeedback] = useState("");
 
-  // Prefill the service when arriving from a service page or a case study.
-  useEffect(() => {
-    const requested = searchParams.get("service");
-    if (!requested) return;
-    const match = selectOptions.find(
-      (option) => option.toLowerCase() === requested.toLowerCase()
-    );
-    if (match) {
-      setValues((current) => ({ ...current, service: match }));
-    }
-  }, [searchParams]);
+  const provider = getProvider();
 
-  const update = (field: keyof FormValues) => (value: string) => {
-    setValues((current) => ({ ...current, [field]: value }));
-    setErrors((current) => ({ ...current, [field]: undefined }));
-    if (status === "error" || status === "success") {
-      setStatus("idle");
-      setFeedback("");
-    }
-  };
+  function update<K extends keyof Values>(key: K, value: string) {
+    setValues((prev) => ({ ...prev, [key]: value }));
+    if (errors[key]) setErrors((prev) => ({ ...prev, [key]: undefined }));
+  }
 
-  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+  function validate(): boolean {
+    const next: Partial<Record<keyof Values, string>> = {};
+    if (values.name.trim().length < 2) next.name = t.contact.form.errors.name;
+    if (!EMAIL_PATTERN.test(values.email.trim()))
+      next.email = t.contact.form.errors.email;
+    if (!values.service) next.service = t.contact.form.errors.service;
+    if (values.message.trim().length < 20)
+      next.message = t.contact.form.errors.message;
+    setErrors(next);
+    return Object.keys(next).length === 0;
+  }
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (!validate()) return;
 
-    const nextErrors = validate(values);
-    setErrors(nextErrors);
-
-    if (Object.keys(nextErrors).length > 0) {
-      setStatus("error");
-      setFeedback("Please check the highlighted fields before sending.");
+    if (!provider) {
+      setStatus("fallback");
       return;
     }
 
-    setStatus("loading");
-    setFeedback("");
-
+    setStatus("sending");
     try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
-      });
-
-      const data = (await response.json().catch(() => ({}))) as {
-        ok?: boolean;
-        error?: string;
-        message?: string;
-        fieldErrors?: FormErrors;
+      const payload = {
+        name: values.name,
+        email: values.email,
+        business: values.business,
+        service: values.service,
+        budget: values.budget,
+        message: values.message,
+        _subject: `Nouvelle demande — ${values.service}`,
       };
 
-      if (response.ok && data.ok) {
-        setStatus("success");
-        setFeedback(
-          data.message ?? "Thank you — your message has been sent. We will reply shortly."
-        );
-        setValues(emptyValues);
-        return;
-      }
+      const endpoint =
+        provider.kind === "formspree"
+          ? `https://formspree.io/f/${provider.id}`
+          : "https://api.web3forms.com/submit";
 
-      if (data.fieldErrors) setErrors(data.fieldErrors);
-      setStatus("error");
-      setFeedback(
-        data.error ??
-          "Something went wrong while sending your message. Please email us directly."
-      );
+      const body =
+        provider.kind === "formspree"
+          ? payload
+          : { ...payload, access_key: provider.key };
+
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(body),
+      });
+
+      if (!response.ok) throw new Error(`Request failed: ${response.status}`);
+
+      setValues(EMPTY);
+      setStatus("success");
     } catch {
       setStatus("error");
-      setFeedback(
-        `Network error. Please check your connection or email us at ${site.email}.`
-      );
     }
-  };
+  }
 
-  const isLoading = status === "loading";
+  const fieldClass =
+    "w-full rounded-2xl border border-lightblue/18 bg-white/[0.03] px-4 py-3 font-body text-sm text-cool placeholder:text-lightblue/40 transition-colors focus:border-electric/60 focus:outline-none";
+
+  const labelClass = "mb-2 block font-display text-xs font-semibold uppercase tracking-[0.14em] text-lightblue/70";
 
   return (
-    <form
-      noValidate
-      onSubmit={handleSubmit}
-      className="border border-light/12 bg-[linear-gradient(150deg,rgba(16,43,69,0.55),rgba(7,20,38,0.85))] p-6 sm:p-9"
-    >
-      <AnimatePresence initial={false}>
-        {status === "success" || status === "error" ? (
-          <motion.div
-            key={status}
-            initial={{ opacity: 0, height: 0, marginBottom: 0 }}
-            animate={{ opacity: 1, height: "auto", marginBottom: 28 }}
-            exit={{ opacity: 0, height: 0, marginBottom: 0 }}
-            transition={{ duration: 0.4, ease: EASE }}
-            className="overflow-hidden"
-          >
-            <div
-              role="status"
-              aria-live="polite"
-              className={`flex items-start gap-3 border p-4 ${
-                status === "success"
-                  ? "border-[#5FE0FF]/40 bg-[#5FE0FF]/10 text-cold"
-                  : "border-[#FF9C8A]/35 bg-[#FF9C8A]/10 text-cold"
-              }`}
-            >
-              {status === "success" ? (
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#5FE0FF]" />
-              ) : (
-                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#FF9C8A]" />
-              )}
-              <div className="text-[13.5px] leading-relaxed">
-                <p>{feedback}</p>
-                {status === "error" ? (
-                  <a
-                    href={`mailto:${site.email}`}
-                    className="mt-2 inline-block border-b border-cyan/50 pb-0.5 text-[#5FE0FF]"
-                  >
-                    {site.email}
-                  </a>
-                ) : null}
-              </div>
-            </div>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
-
-      <div className="grid gap-6 sm:grid-cols-2">
+    <form onSubmit={handleSubmit} noValidate className="glass rounded-3xl p-6 sm:p-8">
+      <div className="grid gap-5 sm:grid-cols-2">
         <div>
-          <label
-            htmlFor="name"
-            className="mb-2.5 block font-montserrat text-[10.5px] font-semibold uppercase tracking-[0.2em] text-light/60"
-          >
-            Full Name
+          <label className={labelClass} htmlFor="name">
+            {t.contact.form.name}
           </label>
           <input
             id="name"
             name="name"
-            type="text"
             autoComplete="name"
-            placeholder="Your name"
+            className={fieldClass}
+            placeholder={t.contact.form.namePh}
             value={values.name}
-            onChange={(event) => update("name")(event.target.value)}
             aria-invalid={Boolean(errors.name)}
-            aria-describedby={errors.name ? "name-error" : undefined}
-            className={`${fieldBase} ${errors.name ? "border-[#FF9C8A]/60" : "border-light/15"}`}
+            onChange={(e) => update("name", e.target.value)}
           />
-          <FieldError id="name-error" message={errors.name} />
+          {errors.name ? <FieldError message={errors.name} /> : null}
         </div>
 
         <div>
-          <label
-            htmlFor="email"
-            className="mb-2.5 block font-montserrat text-[10.5px] font-semibold uppercase tracking-[0.2em] text-light/60"
-          >
-            Email Address
+          <label className={labelClass} htmlFor="email">
+            {t.contact.form.email}
           </label>
           <input
             id="email"
             name="email"
             type="email"
             autoComplete="email"
-            placeholder="you@example.com"
+            className={fieldClass}
+            placeholder={t.contact.form.emailPh}
             value={values.email}
-            onChange={(event) => update("email")(event.target.value)}
             aria-invalid={Boolean(errors.email)}
-            aria-describedby={errors.email ? "email-error" : undefined}
-            className={`${fieldBase} ${errors.email ? "border-[#FF9C8A]/60" : "border-light/15"}`}
+            onChange={(e) => update("email", e.target.value)}
           />
-          <FieldError id="email-error" message={errors.email} />
+          {errors.email ? <FieldError message={errors.email} /> : null}
         </div>
-      </div>
 
-      <div className="mt-6">
-        <label
-          htmlFor="service"
-          className="mb-2.5 block font-montserrat text-[10.5px] font-semibold uppercase tracking-[0.2em] text-light/60"
-        >
-          Service Selection
-        </label>
-        <div className="relative">
+        <div>
+          <label className={labelClass} htmlFor="business">
+            {t.contact.form.business}
+          </label>
+          <input
+            id="business"
+            name="business"
+            autoComplete="organization"
+            className={fieldClass}
+            placeholder={t.contact.form.businessPh}
+            value={values.business}
+            onChange={(e) => update("business", e.target.value)}
+          />
+        </div>
+
+        <div>
+          <label className={labelClass} htmlFor="budget">
+            {t.contact.form.budget}
+          </label>
           <select
-            id="service"
-            name="service"
-            value={values.service}
-            onChange={(event) => update("service")(event.target.value)}
-            aria-invalid={Boolean(errors.service)}
-            aria-describedby={errors.service ? "service-error" : undefined}
-            className={`${fieldBase} appearance-none pr-12 ${
-              errors.service ? "border-[#FF9C8A]/60" : "border-light/15"
-            } ${values.service ? "" : "text-light/40"}`}
+            id="budget"
+            name="budget"
+            className={`${fieldClass} appearance-none`}
+            value={values.budget}
+            onChange={(e) => update("budget", e.target.value)}
           >
-            <option value="">Choose a service…</option>
-            {selectOptions.map((option) => (
-              <option key={option} value={option} className="bg-night text-cold">
-                {option}
+            <option value="">{t.contact.form.budgetPh}</option>
+            {t.contact.budgets.map((budget) => (
+              <option key={budget} value={budget} className="bg-deep text-cool">
+                {budget}
               </option>
             ))}
           </select>
-          <ChevronDown className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#5FE0FF]" />
         </div>
-        <FieldError id="service-error" message={errors.service} />
+
+        <div className="sm:col-span-2">
+          <label className={labelClass} htmlFor="service">
+            {t.contact.form.service}
+          </label>
+          <select
+            id="service"
+            name="service"
+            className={`${fieldClass} appearance-none`}
+            value={values.service}
+            aria-invalid={Boolean(errors.service)}
+            onChange={(e) => update("service", e.target.value)}
+          >
+            <option value="">{t.contact.form.servicePh}</option>
+            {services.map((service) => (
+              <option
+                key={service.slug}
+                value={pick(service.title)}
+                className="bg-deep text-cool"
+              >
+                {pick(service.title)}
+              </option>
+            ))}
+          </select>
+          {errors.service ? <FieldError message={errors.service} /> : null}
+        </div>
+
+        <div className="sm:col-span-2">
+          <label className={labelClass} htmlFor="message">
+            {t.contact.form.message}
+          </label>
+          <textarea
+            id="message"
+            name="message"
+            rows={5}
+            className={`${fieldClass} resize-y`}
+            placeholder={t.contact.form.messagePh}
+            value={values.message}
+            aria-invalid={Boolean(errors.message)}
+            onChange={(e) => update("message", e.target.value)}
+          />
+          {errors.message ? <FieldError message={errors.message} /> : null}
+        </div>
       </div>
 
-      <div className="mt-6">
-        <label
-          htmlFor="message"
-          className="mb-2.5 block font-montserrat text-[10.5px] font-semibold uppercase tracking-[0.2em] text-light/60"
-        >
-          Project Details
-        </label>
-        <textarea
-          id="message"
-          name="message"
-          rows={6}
-          placeholder="Tell us about your project, your goals and your timeline…"
-          value={values.message}
-          onChange={(event) => update("message")(event.target.value)}
-          aria-invalid={Boolean(errors.message)}
-          aria-describedby={errors.message ? "message-error" : undefined}
-          className={`${fieldBase} resize-y ${errors.message ? "border-[#FF9C8A]/60" : "border-light/15"}`}
-        />
-        <FieldError id="message-error" message={errors.message} />
-      </div>
-
-      <div className="mt-8 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <button
           type="submit"
-          disabled={isLoading}
-          className="btn-primary group w-full disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
+          className="btn-primary w-full sm:w-auto"
+          disabled={status === "sending"}
         >
-          {isLoading ? (
+          {status === "sending" ? (
             <>
-              <Loader2 className="h-4 w-4 animate-spin" />
-              Sending…
+              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+              {t.contact.form.sending}
             </>
           ) : (
             <>
-              Send Message
-              <Send className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+              <Send className="h-4 w-4" aria-hidden="true" />
+              {t.contact.form.submit}
             </>
           )}
         </button>
 
-        <p className="text-[12px] leading-relaxed text-light/45">
-          Your details are only used to reply to your enquiry.
-        </p>
+        {!provider ? (
+          <p className="text-xs text-lightblue/55">{t.contact.form.fallbackTitle}</p>
+        ) : null}
+      </div>
+
+      <div aria-live="polite" className="mt-5">
+        <AnimatePresence mode="wait">
+          {status === "success" ? (
+            <Feedback key="success" tone="success" title={t.contact.form.successTitle} text={t.contact.form.successText} />
+          ) : null}
+
+          {status === "error" ? (
+            <Feedback key="error" tone="error" title={t.contact.form.errorTitle} text={t.contact.form.errorText} />
+          ) : null}
+
+          {status === "fallback" ? (
+            <Feedback
+              key="fallback"
+              tone="warning"
+              title={t.contact.form.fallbackTitle}
+              text={t.contact.form.fallbackText}
+              email
+            />
+          ) : null}
+        </AnimatePresence>
       </div>
     </form>
+  );
+}
+
+function FieldError({ message }: { message: string }) {
+  return (
+    <p className="mt-2 flex items-center gap-1.5 text-xs text-[#FF9E9E]">
+      <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
+      {message}
+    </p>
+  );
+}
+
+function Feedback({
+  tone,
+  title,
+  text,
+  email = false,
+}: {
+  tone: "success" | "error" | "warning";
+  title: string;
+  text: string;
+  email?: boolean;
+}) {
+  const styles = {
+    success: "border-electric/35 bg-electric/8 text-cool",
+    error: "border-[#FF9E9E]/35 bg-[#FF9E9E]/8 text-cool",
+    warning: "border-lightblue/25 bg-white/[0.04] text-cool",
+  }[tone];
+
+  const Icon = tone === "success" ? CheckCircle2 : AlertTriangle;
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0 }}
+      role="status"
+      className={`flex items-start gap-3 rounded-2xl border p-4 ${styles}`}
+    >
+      <Icon className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
+      <div>
+        <p className="font-display text-sm font-semibold">{title}</p>
+        <p className="mt-1 text-sm text-lightblue/75">
+          {text}{" "}
+          {email ? (
+            <a
+              href={mailtoLink()}
+              className="inline-flex items-center gap-1 font-semibold text-electric underline-offset-4 hover:underline"
+            >
+              <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+              {site.email}
+            </a>
+          ) : null}
+        </p>
+      </div>
+    </motion.div>
   );
 }

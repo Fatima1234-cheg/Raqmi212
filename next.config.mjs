@@ -1,6 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // Keeps build tracing scoped to this project (several lockfiles exist higher up).
+  outputFileTracingRoot: import.meta.dirname,
   images: {
     remotePatterns: [
       {

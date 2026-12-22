@@ -137,12 +137,9 @@ export function ProjectLightbox({ project, onClose }: ProjectLightboxProps) {
         ) : null}
       </div>
 
-      {/* Vignettes */}
+      {/* Points de pagination (carrousel) */}
       {total > 1 ? (
-        <div
-          className="flex justify-center gap-2 overflow-x-auto p-4 sm:p-6"
-          onClick={stop}
-        >
+        <div className="flex justify-center gap-2 p-5" onClick={stop}>
           {images.map((image, i) => {
             const active = i === index;
             return (
@@ -152,19 +149,12 @@ export function ProjectLightbox({ project, onClose }: ProjectLightboxProps) {
                 onClick={() => setIndex(i)}
                 aria-label={image.alt}
                 aria-current={active}
-                className={`h-14 w-14 shrink-0 overflow-hidden rounded-xl border transition-all duration-300 ${
+                className={`h-2.5 rounded-full transition-all duration-300 ${
                   active
-                    ? "border-electric opacity-100"
-                    : "border-lightblue/12 opacity-55 hover:opacity-90"
+                    ? "w-6 bg-electric"
+                    : "w-2.5 bg-lightblue/30 hover:bg-lightblue/60"
                 }`}
-              >
-                <img
-                  src={image.src}
-                  alt=""
-                  loading="lazy"
-                  className="h-full w-full object-cover"
-                />
-              </button>
+              />
             );
           })}
         </div>

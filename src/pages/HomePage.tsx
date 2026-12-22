@@ -8,9 +8,7 @@ import { CTASection } from "@/components/home/CTASection";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 
 export function HomePage() {
-  useDocumentTitle(
-    "Raqmi212 — Agence créative digitale au Maroc | Think. Create. Connect."
-  );
+  useDocumentTitle("Raqmi212 — Agence créative digitale au Maroc | Think. Create. Connect.");
 
   return (
     <>

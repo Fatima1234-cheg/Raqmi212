@@ -1,42 +1,50 @@
-import { useMemo } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useMemo, useState } from "react";
+import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Info } from "lucide-react";
 import { ProjectCard } from "./ProjectCard";
+import { ProjectLightbox } from "./ProjectLightbox";
 import {
   projectFilters,
   publishedProjects,
+  type Project,
   type ProjectFilter,
 } from "@/data/projects";
 import { useI18n } from "@/i18n/LanguageProvider";
 
-const layoutPattern = [
-  { className: "lg:col-span-7", size: "wide" as const },
-  { className: "lg:col-span-5", size: "tall" as const },
-  { className: "lg:col-span-6", size: "tall" as const },
-  { className: "lg:col-span-6", size: "wide" as const },
-  { className: "lg:col-span-5", size: "square" as const },
-  { className: "lg:col-span-7", size: "square" as const },
-];
+const filterIcons: Record<ProjectFilter, string | null> = {
+  all: null,
+  web: "/services/web.jpeg",
+  graphic: "/services/design.jpeg",
+  social: "/services/social.jpeg",
+  invitations: "/services/invites.jpeg",
+  cards: "/services/cards.jpeg",
+};
+
+function isValidFilter(value: string | undefined | null): value is ProjectFilter {
+  return !!value && projectFilters.includes(value as ProjectFilter);
+}
 
 export function PortfolioGrid() {
   const { t } = useI18n();
-  const [searchParams, setSearchParams] = useSearchParams();
+  const navigate = useNavigate();
+  const { category } = useParams<{ category?: string }>();
+  const [searchParams] = useSearchParams();
   const reduce = useReducedMotion();
+  const [active, setActive] = useState<Project | null>(null);
 
-  const categoryParam = searchParams.get("category") as ProjectFilter | null;
-  const filter: ProjectFilter =
-    categoryParam && projectFilters.includes(categoryParam)
-      ? categoryParam
-      : "all";
+  const filter: ProjectFilter = isValidFilter(category)
+    ? category
+    : isValidFilter(searchParams.get("category"))
+    ? (searchParams.get("category") as ProjectFilter)
+    : "all";
 
   const setFilter = (next: ProjectFilter) => {
     if (next === "all") {
-      searchParams.delete("category");
+      navigate("/portfolio");
     } else {
-      searchParams.set("category", next);
+      navigate(`/portfolio/${next}`);
     }
-    setSearchParams(searchParams, { replace: true });
   };
 
   const visible = useMemo(
@@ -47,44 +55,52 @@ export function PortfolioGrid() {
     [filter]
   );
 
-  const hasHiddenInFilter =
-    visible.length === 0 &&
-    filter !== "all" &&
-    publishedProjects.length > 0;
-
   return (
-    <div>
+    <div className="space-y-5">
+      {/* Filtres simples avec petite icône/image */}
       <div
         role="tablist"
         aria-label={t.portfolio.eyebrow}
-        className="flex flex-wrap gap-2"
+        className="flex flex-wrap items-center gap-2"
       >
         {projectFilters.map((key) => {
-          const active = filter === key;
+          const isActive = filter === key;
+          const icon = filterIcons[key];
           return (
             <button
               key={key}
               type="button"
               role="tab"
-              aria-selected={active}
+              aria-selected={isActive}
               onClick={() => setFilter(key)}
-              className={`relative rounded-full border px-4 py-2 font-display text-xs font-semibold uppercase tracking-[0.12em] transition-colors ${
-                active
+              className={`relative inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 font-display text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors ${
+                isActive
                   ? "border-transparent text-midnight"
                   : "border-lightblue/20 text-lightblue/75 hover:border-electric/45 hover:text-cool"
               }`}
             >
-              {active && !reduce ? (
+              {isActive && !reduce ? (
                 <motion.span
                   layoutId="filter-pill"
                   className="absolute inset-0 rounded-full bg-electric"
                   transition={{ type: "spring", stiffness: 360, damping: 30 }}
                 />
               ) : null}
-              {active && reduce ? (
+              {isActive && reduce ? (
                 <span className="absolute inset-0 rounded-full bg-electric" />
               ) : null}
-              <span className="relative">{t.portfolio.filters[key]}</span>
+
+              <span className="relative flex items-center gap-2">
+                {icon ? (
+                  <img
+                    src={icon}
+                    alt=""
+                    className="h-4 w-4 rounded-full object-cover"
+                    loading="lazy"
+                  />
+                ) : null}
+                {t.portfolio.filters[key]}
+              </span>
             </button>
           );
         })}
@@ -93,47 +109,40 @@ export function PortfolioGrid() {
       {visible.length > 0 ? (
         <motion.div
           layout={!reduce}
-          className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-12"
+          className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
         >
           <AnimatePresence mode="popLayout">
-            {visible.map((project, index) => {
-              const pattern = layoutPattern[index % layoutPattern.length];
-              return (
-                <motion.div
-                  key={project.slug}
-                  layout={!reduce}
-                  exit={reduce ? undefined : { opacity: 0, scale: 0.96 }}
-                  transition={{ duration: 0.35 }}
-                  className={pattern.className}
-                >
-                  <ProjectCard
-                    project={project}
-                    size={pattern.size}
-                    priority={index < 2}
-                  />
-                </motion.div>
-              );
-            })}
+            {visible.map((project, index) => (
+              <motion.div
+                key={project.slug}
+                layout={!reduce}
+                exit={reduce ? undefined : { opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.3 }}
+              >
+                <ProjectCard
+                  project={project}
+                  size="square"
+                  priority={index < 2}
+                  onOpen={setActive}
+                />
+              </motion.div>
+            ))}
           </AnimatePresence>
         </motion.div>
       ) : null}
 
-      {hasHiddenInFilter ? (
-        <div className="glass mt-12 flex items-start gap-4 rounded-3xl p-6">
-          <Info
-            className="mt-0.5 h-5 w-5 shrink-0 text-electric"
-            aria-hidden="true"
-          />
-          <div>
-            <p className="font-display text-sm font-semibold text-cool">
-              {t.portfolio.emptyTitle}
-            </p>
-            <p className="mt-1 text-sm text-lightblue/70">
-              {t.portfolio.emptyText}
-            </p>
-          </div>
+      {visible.length === 0 && filter !== "all" ? (
+        <div className="glass flex items-center gap-3 rounded-2xl px-4 py-3">
+          <Info className="h-4 w-4 shrink-0 text-electric" aria-hidden="true" />
+          <p className="text-xs text-lightblue/70">{t.portfolio.emptyText}</p>
         </div>
       ) : null}
+
+      <AnimatePresence>
+        {active ? (
+          <ProjectLightbox project={active} onClose={() => setActive(null)} />
+        ) : null}
+      </AnimatePresence>
     </div>
   );
 }

@@ -31,7 +31,8 @@ export function ProjectDetailPage() {
 
   return (
     <>
-      <Section className="pb-0 pt-[calc(var(--nav-h)+3rem)]">
+      {/* ───────────────── HEADER : TEXTE À GAUCHE / COVER À DROITE ───────────────── */}
+      <Section className="py-0 pb-20 pt-[calc(var(--nav-h)+2rem)]">
         <Container>
           <Reveal>
             <Link
@@ -43,63 +44,69 @@ export function ProjectDetailPage() {
             </Link>
           </Reveal>
 
-          <Reveal delay={0.05}>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <span className="rounded-full border border-electric/40 bg-electric/8 px-3 py-1 font-display text-[10px] font-semibold uppercase tracking-[0.16em] text-electric">
-                {t.common.concept}
-              </span>
-              <span className="eyebrow">{t.portfolio.filters[project.category]}</span>
-            </div>
+          {/* Grille centrée : espace réduit */}
+          <div className="mx-auto mt-6 grid max-w-5xl items-center gap-6 lg:grid-cols-[1fr_auto] lg:gap-8">
+            {/* Texte à gauche */}
+            <Reveal delay={0.05}>
+              <div className="max-w-md">
+                <h1 className="display-lg">{project.title}</h1>
 
-            <h1 className="mt-5 display-lg max-w-4xl">{project.title}</h1>
-            <p className="lead mt-5 max-w-3xl">{pick(project.tagline)}</p>
-          </Reveal>
+                <p className="mt-2 text-base leading-relaxed text-lightblue/85">
+                  {pick(project.tagline)}
+                </p>
+
+                <p className="mt-2 text-sm leading-relaxed text-lightblue/70">
+                  {pick(project.description)}
+                </p>
+              </div>
+            </Reveal>
+
+            {/* Image cover à droite */}
+            <Reveal delay={0.12}>
+              <div className="mx-auto w-full max-w-[650px] overflow-hidden rounded-[1.75rem] border-t-2 border-lightblue/12 bg-navy/40 shadow-[0_18px_50px_-28px_rgba(56,225,255,0.35)]">
+                <SmartImage
+                  src={project.cover}
+                  alt={`${project.title} — ${pick(project.tagline)}`}
+                  ratio="auto"
+                  priority
+                  className="h-[450px] w-full object-cover"
+                />
+              </div>
+            </Reveal>
+          </div>
         </Container>
       </Section>
 
-      <Section className="pb-0">
+      {/* ───────────────── DÉTAILS + GALERIE + ASIDE ───────────────── */}
+   <Section bleed className="pb-20">
         <Container>
-          <Reveal>
-            <div className="overflow-hidden rounded-[2rem] border border-lightblue/12">
-              <SmartImage
-                src={project.cover}
-                alt={`${project.title} — ${pick(project.tagline)}`}
-                ratio="aspect-[16/9]"
-                priority
-              />
-            </div>
-          </Reveal>
-        </Container>
-      </Section>
-
-      <Section>
-        <Container>
-          <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
-            <div className="space-y-10">
+          <div className="grid gap-5 lg:grid-cols-[1.4fr_1fr] lg:gap-8">
+            <div className="space-y-6">
               <Reveal>
                 <div>
                   <p className="eyebrow">{t.common.overview}</p>
-                  <p className="lead mt-4">{pick(project.description)}</p>
+                  <p className="lead mt-3">{pick(project.description)}</p>
                 </div>
               </Reveal>
 
               <Reveal delay={0.06}>
-                <div className="glass rounded-3xl p-7">
+                <div className="glass rounded-3xl p-6">
                   <p className="eyebrow">{t.common.direction}</p>
-                  <p className="mt-4 text-sm leading-relaxed text-lightblue/80">
+                  <p className="mt-3 text-sm leading-relaxed text-lightblue/80">
                     {pick(project.direction)}
                   </p>
                 </div>
               </Reveal>
 
+              {/* Galerie : grille 2 colonnes */}
               {project.gallery.length > 0 ? (
-                <div className="grid gap-4 sm:grid-cols-2">
+                <div className="grid gap-3 sm:grid-cols-2">
                   {project.gallery.map((item, index) => (
                     <Reveal key={item.src} delay={index * 0.06}>
                       <SmartImage
                         src={item.src}
                         alt={pick(item.alt)}
-                        ratio="aspect-[4/3]"
+                        ratio=""
                         className="rounded-3xl border border-lightblue/12"
                       />
                     </Reveal>
@@ -108,11 +115,11 @@ export function ProjectDetailPage() {
               ) : null}
             </div>
 
-            <aside className="space-y-8">
+            <aside className="space-y-5">
               <Reveal delay={0.1}>
-                <div className="glass rounded-3xl p-7">
+                <div className="glass rounded-3xl p-6">
                   <p className="eyebrow">{t.common.deliverables}</p>
-                  <ul className="mt-5 space-y-3">
+                  <ul className="mt-4 space-y-2">
                     {pickList(project.deliverables).map((item) => (
                       <li key={item} className="flex items-start gap-2 text-sm text-lightblue/80">
                         <Check className="mt-0.5 h-4 w-4 shrink-0 text-electric" aria-hidden="true" />
@@ -137,9 +144,9 @@ export function ProjectDetailPage() {
               </Reveal>
 
               <Reveal delay={0.22}>
-                <div className="glass rounded-3xl p-7">
+                <div className="glass rounded-3xl p-6">
                   <p className="text-sm text-lightblue/80">{t.contact.intro}</p>
-                  <Button to="/contact" variant="primary" className="mt-5 w-full">
+                  <Button to="/contact" variant="primary" className="mt-4 w-full">
                     {t.common.startProject}
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </Button>
@@ -150,11 +157,12 @@ export function ProjectDetailPage() {
         </Container>
       </Section>
 
+      {/* ───────────────── PROJETS LIÉS ───────────────── */}
       {related.length > 0 ? (
-        <Section className="pt-0">
+       <Section bleed className="pb-20">
           <Container>
             <h2 className="display-md">{t.common.related}</h2>
-            <div className="mt-10 grid gap-6 md:grid-cols-2">
+            <div className="mt-6 grid gap-5 md:grid-cols-2">
               {related.map((item) => (
                 <ProjectCard key={item.slug} project={item} size="wide" />
               ))}

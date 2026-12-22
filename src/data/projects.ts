@@ -21,27 +21,16 @@ export type Project = {
   tags: LL;
 };
 
-/**
- * ─────────────────────────────────────────────────────────────
- * CENTRALIZED PROJECT DATA
- * ─────────────────────────────────────────────────────────────
- * Add a new project by appending an object below — no component change
- * is required. Drop its images in `public/portfolio/<slug>/` and switch
- * `available` to `true`.
- *
- * Every published entry is a *concept project*: nothing here claims a paid
- * client, a testimonial or a business result.
- */
 export const projects: Project[] = [
   {
     slug: "nun-coffee",
     title: "NŪN Coffee",
     category: "graphic",
     available: true,
-    cover: "/portfolio/nun-coffee/cover.jpg",
+    cover: "/portfolio/nun-coffee/nuncoffeacceuil.jpeg",
     gallery: [
       {
-        src: "/portfolio/nun-coffee/01.jpg",
+        src: "/portfolio/nun-coffee/nun_coffee.jpeg",
         alt: {
           fr: "Affiche publicitaire NŪN Coffee",
           en: "NŪN Coffee advertising poster",
@@ -49,7 +38,7 @@ export const projects: Project[] = [
         },
       },
       {
-        src: "/portfolio/nun-coffee/02.jpg",
+        src: "/portfolio/nun-coffee/nun_coffe_social.jpeg",
         alt: {
           fr: "Menu du coffee shop NŪN Coffee",
           en: "NŪN Coffee shop menu",
@@ -57,7 +46,7 @@ export const projects: Project[] = [
         },
       },
       {
-        src: "/portfolio/nun-coffee/03.jpg",
+        src: "/portfolio/nun-coffee/nun_coffe_menu.jpeg",
         alt: {
           fr: "Support de communication NŪN Coffee",
           en: "NŪN Coffee communication material",
@@ -207,6 +196,136 @@ export const projects: Project[] = [
       ar: ["شبكات اجتماعية", "محتوى", "حملة"],
     },
   },
+
+  /* ───────────────── BUSINESS CARDS — 3 EXEMPLES ───────────────── */
+  {
+    slug: "lumea-beauty-salon",
+    title: "Luméa Beauty Salon",
+    category: "cards",
+    available: true,
+    cover: "/portfolio/business-cards/card_beauty.jpeg",
+    gallery: [
+      {
+        src: "/portfolio/business-cards/card_beauty.jpeg",
+        alt: {
+          fr: "Cartes de visite Luméa Beauty Salon — recto et verso",
+          en: "Luméa Beauty Salon business cards — front and back",
+          ar: "كارت visite لوميا بيوتي سالون — الوجه والظهر",
+        },
+      },
+    ],
+    tagline: {
+      fr: "Cartes de visite élégantes pour un salon de beauté.",
+      en: "Elegant business cards for a beauty salon.",
+      ar: "كارت visite أنيقة لصالون تجميل.",
+    },
+    description: {
+      fr: "Un concept de cartes de visite pour un salon de beauté à Casablanca : identité féminine, palette prune et or, QR code et liste des services.",
+      en: "A business card concept for a Casablanca beauty salon: feminine identity, plum and gold palette, QR code and service list.",
+      ar: "مفهوم كارت visite لصالون تجميل فكازا: هوية أنثوية، لوحة برقوق وذهبي، QR code ولائحة الخدمات.",
+    },
+    direction: {
+      fr: "Une direction raffinée et chaleureuse : courbes dorées, typographie script et visuel du salon intégré au verso.",
+      en: "A refined, warm direction: golden curves, script typography and the salon visual integrated on the back.",
+      ar: "اتجاه راقي ودافي: منحنيات ذهبية، خط script وصورة الصالون فالظهر.",
+    },
+    deliverables: {
+      fr: ["Carte recto/verso", "QR code", "Déclinaison print"],
+      en: ["Front/back card", "QR code", "Print declination"],
+      ar: ["كارت وجه/ظهر", "QR code", "تطبيق طباعة"],
+    },
+    tags: {
+      fr: ["Business card", "Beauté", "Print"],
+      en: ["Business card", "Beauty", "Print"],
+      ar: ["كارت visite", "تجميل", "طباعة"],
+    },
+  },
+  {
+    slug: "dar-al-bacha-traiteur",
+    title: "Dâr Al Bâcha Traiteur",
+    category: "cards",
+    available: true,
+    cover: "/portfolio/business-cards/card_food.jpeg",
+    gallery: [
+      {
+        src: "/portfolio/business-cards/card_food.jpeg",
+        alt: {
+          fr: "Cartes de visite Dâr Al Bâcha Traiteur Marocain",
+          en: "Dâr Al Bâcha Moroccan caterer business cards",
+          ar: "كارت visite دار الباشا للتموين المغربي",
+        },
+      },
+    ],
+    tagline: {
+      fr: "Cartes de visite pour un traiteur marocain traditionnel.",
+      en: "Business cards for a traditional Moroccan caterer.",
+      ar: "كارت visite لتموين مغربي تقليدي.",
+    },
+    description: {
+      fr: "Un concept inspiré de l'artisanat marocain : arche traditionnelle, motifs zellige et photos de plats pour un traiteur événementiel à Rabat.",
+      en: "A concept inspired by Moroccan craftsmanship: traditional arch, zellige patterns and dish photos for an event caterer in Rabat.",
+      ar: "مفهوم مستوحى من الصناعة التقليدية: قوس تقليدي، نقوش زليج وصور أطباق لتموين المناسبات بالرباط.",
+    },
+    direction: {
+      fr: "Une direction patrimoniale et appétissante : bordeaux profond, dorures et mise en avant des saveurs.",
+      en: "A heritage-inspired, appetising direction: deep burgundy, gold accents and a focus on flavours.",
+      ar: "اتجاه تراثي وشهي: عنابي غامق، ذهبي وإبراز النكهات.",
+    },
+    deliverables: {
+      fr: ["Carte recto/verso", "Motifs zellige", "Mise en page print"],
+      en: ["Front/back card", "Zellige patterns", "Print layout"],
+      ar: ["كارت وجه/ظهر", "نقوش زليج", "تصميم طباعة"],
+    },
+    tags: {
+      fr: ["Business card", "Traiteur", "Traditionnel"],
+      en: ["Business card", "Catering", "Traditional"],
+      ar: ["كارت visite", "تموين", "تقليدي"],
+    },
+  },
+  {
+    slug: "electricite-generale-yassine",
+    title: "Électricité Générale — Yassine El Amrani",
+    category: "cards",
+    available: true,
+    cover: "/portfolio/business-cards/card_electrique.jpeg",
+    gallery: [
+      {
+        src: "/portfolio/business-cards/card_electrique.jpeg",
+        alt: {
+          fr: "Cartes de visite Électricité Générale — Yassine El Amrani",
+          en: "Électricité Générale — Yassine El Amrani business cards",
+          ar: "كارت visite الكهرباء العامة — ياسين العمراني",
+        },
+      },
+    ],
+    tagline: {
+      fr: "Cartes de visite pour un électricien professionnel.",
+      en: "Business cards for a professional electrician.",
+      ar: "كارت visite لكهربائي محترف.",
+    },
+    description: {
+      fr: "Un concept clair et technique pour un électricien à Casablanca : bleu nuit, jaune sécurité, pictos de services et zone contact lisible.",
+      en: "A clear, technical concept for an electrician in Casablanca: navy blue, safety yellow, service icons and a readable contact area.",
+      ar: "مفهوم واضح وتقني لكهربائي فكازا: أزرق ليلي، أصفر أمان، أيقونات الخدمات ومنطقة تواصل واضحة.",
+    },
+    direction: {
+      fr: "Une direction professionnelle et énergique : éclair graphique, contraste fort et hiérarchie immédiate des services.",
+      en: "A professional, energetic direction: graphic lightning bolt, strong contrast and immediate service hierarchy.",
+      ar: "اتجاه مهني وحيوي: صاعقة غرافيكية، تباين قوي وترتيب واضح للخدمات.",
+    },
+    deliverables: {
+      fr: ["Carte recto/verso", "Pictos services", "Mise en page print"],
+      en: ["Front/back card", "Service icons", "Print layout"],
+      ar: ["كارت وجه/ظهر", "أيقونات الخدمات", "تصميم طباعة"],
+    },
+    tags: {
+      fr: ["Business card", "Électricité", "Corporate"],
+      en: ["Business card", "Electricity", "Corporate"],
+      ar: ["كارت visite", "كهرباء", "كوربوريت"],
+    },
+  },
+
+  /* ───────────────── AUTRES CATÉGORIES (À VENIR) ───────────────── */
   {
     slug: "invitations-concept",
     title: "Digital Invitations",
@@ -223,31 +342,6 @@ export const projects: Project[] = [
       fr: "Catégorie en préparation : mariages, anniversaires et événements professionnels.",
       en: "Category in preparation: weddings, birthdays and professional events.",
       ar: "فئة فالتحضير: عراس، عيد الميلاد ومناسبات مهنية.",
-    },
-    direction: {
-      fr: "Une direction à définir avec les visuels réels.",
-      en: "Direction to be defined with the real visuals.",
-      ar: "الاتجاه غادي يتحدد مع الصور الحقيقية.",
-    },
-    deliverables: { fr: [], en: [], ar: [] },
-    tags: { fr: [], en: [], ar: [] },
-  },
-  {
-    slug: "business-cards-concept",
-    title: "Business Cards",
-    category: "cards",
-    available: false,
-    cover: "/portfolio/business-cards-concept/cover.jpg",
-    gallery: [],
-    tagline: {
-      fr: "Cartes de visite professionnelles (bientôt).",
-      en: "Professional business cards (coming soon).",
-      ar: "كارت visite احترافية (قريبا).",
-    },
-    description: {
-      fr: "Catégorie en préparation : cartes imprimées, digitales et avec QR code.",
-      en: "Category in preparation: printed, digital and QR code cards.",
-      ar: "فئة فالتحضير: كارت مطبوعة، رقمية ومع QR code.",
     },
     direction: {
       fr: "Une direction à définir avec les visuels réels.",
@@ -286,6 +380,11 @@ export const projects: Project[] = [
 
 /** Projects that can be shown publicly (real visuals available). */
 export const publishedProjects = projects.filter((project) => project.available);
+
+/** Published projects belonging to one portfolio category (used by services). */
+export function getPublishedByCategory(category: ProjectCategory) {
+  return publishedProjects.filter((project) => project.category === category);
+}
 
 export type ProjectFilter = "all" | ProjectCategory;
 

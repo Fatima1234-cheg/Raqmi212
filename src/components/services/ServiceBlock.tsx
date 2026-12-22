@@ -2,7 +2,8 @@ import { ArrowUpRight, Check } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Reveal } from "@/components/ui/Reveal";
 import { ServiceVisual } from "./ServiceVisual";
-import type { Service } from "@/data/services";
+import { serviceCategory, type Service } from "@/data/services";
+import { getPublishedByCategory } from "@/data/projects";
 import { useI18n } from "@/i18n/LanguageProvider";
 
 export function ServiceBlock({ service, index }: { service: Service; index: number }) {
@@ -10,6 +11,8 @@ export function ServiceBlock({ service, index }: { service: Service; index: numb
   const Icon = service.icon;
   const reversed = index % 2 === 1;
   const offerings = pickList(service.offerings);
+  const category = serviceCategory[service.slug];
+  const projectCount = getPublishedByCategory(category).length;
 
   return (
     <section
@@ -65,13 +68,23 @@ export function ServiceBlock({ service, index }: { service: Service; index: numb
               ))}
             </ul>
 
-            <Link
-              to="/contact"
-              className="btn-ghost mt-9 !py-3 !px-6"
-            >
-              {t.services.cta}
-              <ArrowUpRight className="h-4 w-4 text-electric" aria-hidden="true" />
-            </Link>
+            <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
+              <Link to="/contact" className="btn-ghost !py-3 !px-6">
+                {t.services.cta}
+                <ArrowUpRight className="h-4 w-4 text-electric" aria-hidden="true" />
+              </Link>
+
+              {projectCount > 0 ? (
+                <Link
+                  to={`/portfolio?category=${category}`}
+                  className="link-underline inline-flex items-center gap-2 font-display text-sm font-semibold text-electric"
+                >
+                  {t.services.viewProjects}
+                  <span className="text-lightblue/60">({projectCount})</span>
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              ) : null}
+            </div>
           </Reveal>
         </div>
       </div>

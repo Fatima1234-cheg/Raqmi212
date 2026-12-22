@@ -2,13 +2,15 @@ import { Hero } from "@/components/home/Hero";
 import { MarqueeBand } from "@/components/home/MarqueeBand";
 import { AboutTeaser } from "@/components/home/AboutTeaser";
 import { ServicesPreview } from "@/components/home/ServicesPreview";
-import { PortfolioPreview } from "@/components/home/PortfolioPreview";
+import { CategoryLinks } from "@/components/home/CategoryLinks";
 import { ProcessTimeline } from "@/components/process/ProcessTimeline";
 import { CTASection } from "@/components/home/CTASection";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 
 export function HomePage() {
-  useDocumentTitle("Raqmi212 — Agence créative digitale au Maroc | Think. Create. Connect.");
+  useDocumentTitle(
+    "Raqmi212 — Agence créative digitale au Maroc | Think. Create. Connect."
+  );
 
   return (
     <>
@@ -16,7 +18,7 @@ export function HomePage() {
       <MarqueeBand />
       <AboutTeaser />
       <ServicesPreview />
-      <PortfolioPreview />
+      <CategoryLinks />
       <ProcessTimeline />
       <CTASection />
     </>

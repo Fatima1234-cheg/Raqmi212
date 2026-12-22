@@ -7,6 +7,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import type { L, LL } from "@/i18n/locale";
+import type { ProjectCategory } from "@/data/projects";
 
 export type ServiceSlug =
   | "web-development"
@@ -14,6 +15,15 @@ export type ServiceSlug =
   | "social-media"
   | "digital-invitations"
   | "business-cards";
+
+/** Maps each service to the portfolio category that holds its projects. */
+export const serviceCategory: Record<ServiceSlug, ProjectCategory> = {
+  "web-development": "web",
+  "graphic-design": "graphic",
+  "social-media": "social",
+  "digital-invitations": "invitations",
+  "business-cards": "cards",
+};
 
 export type Service = {
   slug: ServiceSlug;

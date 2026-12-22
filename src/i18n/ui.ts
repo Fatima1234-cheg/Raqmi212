@@ -10,7 +10,7 @@ const fr = {
     home: "Accueil",
     about: "À propos",
     services: "Services",
-    portfolio: "Portfolio",
+    portfolio: "Projets",
     contact: "Contact",
     cta: "Démarrer un projet",
     menu: "Menu",
@@ -78,6 +78,7 @@ const fr = {
       "Du site web aux supports imprimés, nous couvrons les besoins essentiels d'une marque qui veut exister en ligne avec cohérence.",
     cta: "Démarrer un projet",
     deliverables: "Ce que nous livrons",
+    viewProjects: "Voir les projets de ce service",
   },
   portfolio: {
     eyebrow: "Portfolio",
@@ -98,6 +99,14 @@ const fr = {
     unavailableTitle: "D'autres projets sont en préparation.",
     unavailableText:
       "Les catégories Invitations, Cartes de visite et Web seront enrichies dès que leurs visuels seront prêts.",
+  },
+  browse: {
+    eyebrow: "Portfolio",
+    title: "Explorez nos projets par service.",
+    intro:
+      "Choisissez un service pour découvrir tous les projets qui y sont associés.",
+    projectOne: "projet",
+    projectMany: "projets",
   },
   process: {
     eyebrow: "Notre méthode",
@@ -190,7 +199,7 @@ const en: UiCopy = {
     home: "Home",
     about: "About",
     services: "Services",
-    portfolio: "Portfolio",
+    portfolio: "Projects",
     contact: "Contact",
     cta: "Start a project",
     menu: "Menu",
@@ -246,6 +255,7 @@ const en: UiCopy = {
       "From websites to printed materials, we cover the essentials a brand needs to exist online with coherence.",
     cta: "Start a project",
     deliverables: "What we deliver",
+    viewProjects: "See projects for this service",
   },
   portfolio: {
     eyebrow: "Portfolio",
@@ -265,6 +275,13 @@ const en: UiCopy = {
     unavailableTitle: "More projects are in preparation.",
     unavailableText:
       "The Invitations, Business Cards and Web categories will be expanded as soon as their visuals are ready.",
+  },
+  browse: {
+    eyebrow: "Portfolio",
+    title: "Browse our projects by service.",
+    intro: "Pick a service to discover every project associated with it.",
+    projectOne: "project",
+    projectMany: "projects",
   },
   process: {
     eyebrow: "Our method",
@@ -407,6 +424,7 @@ const ar: UiCopy = {
       "من المواقع للدعائم المطبوعة، كتغطيو الحاجيات الأساسية ديال أي ماركة باغية تكون موجودة أونلاين بتناسق.",
     cta: "بدا مشروع",
     deliverables: "اللي كنتسلموه",
+    viewProjects: "شوف مشاريع هاد الخدمة",
   },
   portfolio: {
     eyebrow: "أعمالنا",
@@ -426,6 +444,13 @@ const ar: UiCopy = {
     unavailableTitle: "كاينين مشاريع أخرى فالتحضير.",
     unavailableText:
       "فئات الدعوات، كارت visite والويب غادي تتزادو ملي تكون الصور ديالهم واجدة.",
+  },
+  browse: {
+    eyebrow: "أعمالنا",
+    title: "تصفح المشاريع حسب الخدمة.",
+    intro: "ختار خدمة باش تكتشف جميع المشاريع المرتبطة بها.",
+    projectOne: "مشروع",
+    projectMany: "مشاريع",
   },
   process: {
     eyebrow: "المنهجية",

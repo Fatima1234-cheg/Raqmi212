@@ -11,6 +11,8 @@ export const site = {
     ar: "مشروعك يستاهل يبان.",
   } satisfies L,
   email: "raqmi212.agency@gmail.com",
+  facebook: "https://web.facebook.com/profile.php?id=61597474604719",
+  tiktok: "https://www.tiktok.com/@rami212126?_r=1&_t=ZS-9CS56sAwc2G",
   instagram: "https://www.instagram.com/raqmi212/",
   instagramHandle: "@raqmi212",
   location: { fr: "Maroc", en: "Morocco", ar: "المغرب" } satisfies L,

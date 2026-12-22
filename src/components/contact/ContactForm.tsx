@@ -159,7 +159,7 @@ export function ContactForm() {
           {errors.email ? <FieldError message={errors.email} /> : null}
         </div>
 
-        <div>
+        <div className="sm:col-span-2">
           <label className={labelClass} htmlFor="business">
             {t.contact.form.business}
           </label>
@@ -174,25 +174,7 @@ export function ContactForm() {
           />
         </div>
 
-        <div>
-          <label className={labelClass} htmlFor="budget">
-            {t.contact.form.budget}
-          </label>
-          <select
-            id="budget"
-            name="budget"
-            className={`${fieldClass} appearance-none`}
-            value={values.budget}
-            onChange={(e) => update("budget", e.target.value)}
-          >
-            <option value="">{t.contact.form.budgetPh}</option>
-            {t.contact.budgets.map((budget) => (
-              <option key={budget} value={budget} className="bg-deep text-cool">
-                {budget}
-              </option>
-            ))}
-          </select>
-        </div>
+      
 
         <div className="sm:col-span-2">
           <label className={labelClass} htmlFor="service">

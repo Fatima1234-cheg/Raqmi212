@@ -4,13 +4,8 @@ export type ProjectCategory = "web" | "graphic" | "social" | "invitations" | "ca
 
 export type Project = {
   slug: string;
-  /** Brand / project name — a proper noun, identical in every language. */
   title: string;
   category: ProjectCategory;
-  /**
-   * Only projects with real visuals are published. Set `available: true`
-   * once the images exist in `public/portfolio/<slug>/`.
-   */
   available: boolean;
   cover: string;
   gallery: { src: string; alt: L }[];
@@ -22,6 +17,7 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  /* ───────────────── GRAPHIC ───────────────── */
   {
     slug: "nun-coffee",
     title: "NŪN Coffee",
@@ -80,15 +76,17 @@ export const projects: Project[] = [
       ar: ["تصميم غرافيك", "طباعة", "اتجاه فني"],
     },
   },
+
+  /* ───────────────── SOCIAL ───────────────── */
   {
     slug: "simo-coffee-truck",
     title: "SIMO COFFEE TRUCK",
     category: "social",
     available: true,
-    cover: "/portfolio/simo-coffee-truck/cover.jpg",
+    cover: "/portfolio/simo-coffee-truck/CREME_Choco.png",
     gallery: [
       {
-        src: "/portfolio/simo-coffee-truck/01.jpg",
+        src: "/portfolio/simo-coffee-truck/cafe_cookie.png",
         alt: {
           fr: "Visuel produit SIMO COFFEE TRUCK",
           en: "SIMO COFFEE TRUCK product visual",
@@ -96,19 +94,11 @@ export const projects: Project[] = [
         },
       },
       {
-        src: "/portfolio/simo-coffee-truck/02.jpg",
+        src: "/portfolio/simo-coffee-truck/Cold One sip, endless happiness!.png",
         alt: {
           fr: "Composition publicitaire SIMO COFFEE TRUCK",
           en: "SIMO COFFEE TRUCK advertising composition",
           ar: "تركيبة إشهارية SIMO COFFEE TRUCK",
-        },
-      },
-      {
-        src: "/portfolio/simo-coffee-truck/03.jpg",
-        alt: {
-          fr: "Format promotionnel SIMO COFFEE TRUCK",
-          en: "SIMO COFFEE TRUCK promotional format",
-          ar: "صيغة ترويجية SIMO COFFEE TRUCK",
         },
       },
     ],
@@ -143,32 +133,11 @@ export const projects: Project[] = [
     title: "Social Media Management",
     category: "social",
     available: true,
-    cover: "/portfolio/social-media-management/cover.jpg",
+    cover: "/portfolio/social-media-management/cover.png",
     gallery: [
-      {
-        src: "/portfolio/social-media-management/01.jpg",
-        alt: {
-          fr: "Visuel de campagne réseaux sociaux",
-          en: "Social media campaign visual",
-          ar: "صورة حملة للشبكات الاجتماعية",
-        },
-      },
-      {
-        src: "/portfolio/social-media-management/02.jpg",
-        alt: {
-          fr: "Grille de contenu Instagram",
-          en: "Instagram content grid",
-          ar: "شبكة محتوى إنستغرام",
-        },
-      },
-      {
-        src: "/portfolio/social-media-management/03.jpg",
-        alt: {
-          fr: "Format post et story",
-          en: "Post and story format",
-          ar: "صيغة منشور وستوري",
-        },
-      },
+      
+     
+    
     ],
     tagline: {
       fr: "Visuels de campagne pour une offre de contenu digital.",
@@ -197,7 +166,7 @@ export const projects: Project[] = [
     },
   },
 
-  /* ───────────────── BUSINESS CARDS — 3 EXEMPLES ───────────────── */
+  /* ───────────────── BUSINESS CARDS ───────────────── */
   {
     slug: "lumea-beauty-salon",
     title: "Luméa Beauty Salon",
@@ -324,64 +293,392 @@ export const projects: Project[] = [
       ar: ["كارت visite", "كهرباء", "كوربوريت"],
     },
   },
-
-  /* ───────────────── AUTRES CATÉGORIES (À VENIR) ───────────────── */
   {
-    slug: "invitations-concept",
-    title: "Digital Invitations",
-    category: "invitations",
-    available: false,
-    cover: "/portfolio/invitations-concept/cover.jpg",
-    gallery: [],
+    slug: "azk-expertise-cards",
+    title: "Cabinet d'expertise — AzkExpertise",
+    category: "cards",
+    available: true,
+    cover: "/portfolio/business-cards/card_exprtise.jpeg",
+    gallery: [
+      {
+        src: "/portfolio/business-cards/card_exprtise.jpeg",
+        alt: {
+          fr: "Cartes de visite Cabinet d'expertise — AzkExpertise",
+          en: "AzkExpertise consulting firm business cards",
+          ar: "كارت visite مكتب الخبرة — AzkExpertise",
+        },
+      },
+    ],
     tagline: {
-      fr: "Invitations digitales élégantes (bientôt).",
-      en: "Elegant digital invitations (coming soon).",
-      ar: "دعوات رقمية أنيقة (قريبا).",
+      fr: "Cartes de visite pour un cabinet d'expertise.",
+      en: "Business cards for a consulting firm.",
+      ar: "كارت visite لمكتب خبرة.",
     },
     description: {
-      fr: "Catégorie en préparation : mariages, anniversaires et événements professionnels.",
-      en: "Category in preparation: weddings, birthdays and professional events.",
-      ar: "فئة فالتحضير: عراس، عيد الميلاد ومناسبات مهنية.",
+      fr: "Un concept clair et professionnel pour un cabinet d'expertise : bleu nuit, typographie nette et zone contact lisible.",
+      en: "A clear, professional concept for a consulting firm: navy blue, crisp typography and a readable contact area.",
+      ar: "مفهوم واضح ومهني لمكتب خبرة: أزرق ليلي، خطوط نقية ومنطقة تواصل واضحة.",
     },
     direction: {
-      fr: "Une direction à définir avec les visuels réels.",
-      en: "Direction to be defined with the real visuals.",
-      ar: "الاتجاه غادي يتحدد مع الصور الحقيقية.",
+      fr: "Une direction professionnelle et sobre : contraste fort, hiérarchie immédiate des informations.",
+      en: "A professional, sober direction: strong contrast and immediate information hierarchy.",
+      ar: "اتجاه مهني وبسيط: تباين قوي وترتيب واضح للمعلومات.",
     },
-    deliverables: { fr: [], en: [], ar: [] },
-    tags: { fr: [], en: [], ar: [] },
+    deliverables: {
+      fr: ["Carte recto/verso", "Mise en page print"],
+      en: ["Front/back card", "Print layout"],
+      ar: ["كارت وجه/ظهر", "تصميم طباعة"],
+    },
+    tags: {
+      fr: ["Business card", "Corporate", "Print"],
+      en: ["Business card", "Corporate", "Print"],
+      ar: ["كارت visite", "كوربوريت", "طباعة"],
+    },
+  },
+
+  /* ───────────────── 4 PROJETS WEB ───────────────── */
+  {
+    slug: "web-expertise",
+    title: "Site Vitrine pour un Cabinet d'expertise AzkExpertise",
+    category: "web",
+    available: true,
+    cover: "/portfolio/web-concept/web_expertise.png",
+    gallery: [
+      {
+        src: "/portfolio/web-concept/web_expertise.png",
+        alt: {
+          fr: "Interface web — page d'expertise",
+          en: "Web interface — expertise page",
+          ar: "واجهة الموقع — صفحة الخبرة",
+        },
+      },
+    ],
+    tagline: {
+      fr: "Site vitrine pour mettre en avant une expertise.",
+      en: "Showcase website to highlight expertise.",
+      ar: "موقع تعريفي لإبراز الخبرة.",
+    },
+    description: {
+      fr: "Un site vitrine clair et professionnel pour présenter une expertise et rassurer les visiteurs.",
+      en: "A clear, professional showcase website to present expertise and reassure visitors.",
+      ar: "موقع تعريفي واضح ومهني لعرض الخبرة وطمأنة الزوار.",
+    },
+    direction: {
+      fr: "Direction sobre et crédible : sections claires, typographie affirmée, visuels nets.",
+      en: "Sober, credible direction: clear sections, assertive typography, crisp visuals.",
+      ar: "اتجاه بسيط وموثوق: أقسام واضحة، خطوط قوية وصور نقية.",
+    },
+    deliverables: {
+      fr: ["Site vitrine", "Pages services", "Design responsive"],
+      en: ["Showcase website", "Service pages", "Responsive design"],
+      ar: ["موقع تعريفي", "صفحات الخدمات", "تصميم متجاوب"],
+    },
+    tags: {
+      fr: ["Web", "Vitrine", "UX/UI"],
+      en: ["Web", "Showcase", "UX/UI"],
+      ar: ["ويب", "تعريفي", "UX/UI"],
+    },
   },
   {
-    slug: "web-concept",
-    title: "Web Development",
+    slug: "web-cover",
+    title: "Fellah | فَلاَّح",
     category: "web",
-    available: false,
-    cover: "/portfolio/web-concept/cover.jpg",
-    gallery: [],
+    available: true,
+    cover: "/portfolio/web-concept/cover.png",
+    gallery: [
+      {
+        src: "/portfolio/web-concept/cover.png",
+        alt: {
+          fr: "Interface web — page d'accueil",
+          en: "Web interface — home page",
+          ar: "واجهة الموقع — الصفحة الرئيسية",
+        },
+      },
+    ],
     tagline: {
-      fr: "Sites web et landing pages (bientôt).",
-      en: "Websites and landing pages (coming soon).",
-      ar: "مواقع وصفحات هبوط (قريبا).",
+      fr: "Page d'accueil moderne et impactante.",
+      en: "A modern, impactful home page.",
+      ar: "صفحة رئيسية عصرية ومؤثرة.",
     },
     description: {
-      fr: "Catégorie en préparation : sites vitrines, landing pages et e-commerce.",
-      en: "Category in preparation: showcase websites, landing pages and e-commerce.",
-      ar: "فئة فالتحضير: مواقع تعريفية، صفحات هبوط ومتاجر.",
+      fr: "Une page d'accueil pensée pour capter l'attention et orienter l'utilisateur dès les premières secondes.",
+      en: "A home page designed to capture attention and guide the user from the very first seconds.",
+      ar: "صفحة رئيسية مصممة لجذب الانتباه وتوجيه المستخدم من أول ثواني.",
     },
     direction: {
-      fr: "Une direction à définir avec les visuels réels.",
-      en: "Direction to be defined with the real visuals.",
-      ar: "الاتجاه غادي يتحدد مع الصور الحقيقية.",
+      fr: "Direction visuelle forte : grand titre, hiérarchie nette, animations discrètes.",
+      en: "Strong visual direction: large title, clear hierarchy, subtle animations.",
+      ar: "اتجاه بصري قوي: عنوان كبير، ترتيب واضح وحركات خفيفة.",
     },
-    deliverables: { fr: [], en: [], ar: [] },
-    tags: { fr: [], en: [], ar: [] },
+    deliverables: {
+      fr: ["Home page", "Hero section", "Design responsive"],
+      en: ["Home page", "Hero section", "Responsive design"],
+      ar: ["صفحة رئيسية", "قسم Hero", "تصميم متجاوب"],
+    },
+    tags: {
+      fr: ["Web", "Home page", "Design"],
+      en: ["Web", "Home page", "Design"],
+      ar: ["ويب", "صفحة رئيسية", "تصميم"],
+    },
+  },
+  {
+    slug: "web-cancer-sein",
+    title: "BreastCare — Détection précoce",
+    category: "web",
+    available: true,
+    cover: "/portfolio/web-concept/web_cancer_sein.png",
+    gallery: [
+      {
+        src: "/portfolio/web-concept/web_cancer_sein.png",
+        alt: {
+          fr: "Plateforme web BreastCare — détection précoce",
+          en: "BreastCare web platform — early detection",
+          ar: "منصة BreastCare — الكشف المبكر",
+        },
+      },
+    ],
+    tagline: {
+      fr: "Plateforme de sensibilisation et de détection précoce.",
+      en: "Awareness and early detection platform.",
+      ar: "منصة للتوعية والكشف المبكر.",
+    },
+    description: {
+      fr: "Une plateforme web dédiée à la sensibilisation et à la détection précoce du cancer du sein.",
+      en: "A web platform dedicated to breast cancer awareness and early detection.",
+      ar: "منصة ويب مخصصة للتوعية والكشف المبكر عن سرطان الثدي.",
+    },
+    direction: {
+      fr: "Direction douce et rassurante : palette rose, typographie lisible, parcours clair.",
+      en: "Gentle, reassuring direction: pink palette, readable typography, clear journey.",
+      ar: "اتجاه ناعم ومطمئن: لوحة وردية، خطوط مقروءة ومسار واضح.",
+    },
+    deliverables: {
+      fr: ["Plateforme web", "Pages d'information", "Design accessible"],
+      en: ["Web platform", "Information pages", "Accessible design"],
+      ar: ["منصة ويب", "صفحات معلومات", "تصميم سهل الوصول"],
+    },
+    tags: {
+      fr: ["Web", "Santé", "UX/UI"],
+      en: ["Web", "Health", "UX/UI"],
+      ar: ["ويب", "صحة", "UX/UI"],
+    },
+  },
+  {
+    slug: "web-smart-safi",
+    title: "Smart Safi",
+    category: "web",
+    available: true,
+    cover: "/portfolio/web-concept/Smart_Safi.png",
+    gallery: [
+      {
+        src: "/portfolio/web-concept/Smart_Safi.png",
+        alt: {
+          fr: "Interface web Smart Safi",
+          en: "Smart Safi web interface",
+          ar: "واجهة Smart Safi",
+        },
+      },
+    ],
+    tagline: {
+      fr: "Interface web pour un projet de ville intelligente.",
+      en: "Web interface for a smart city project.",
+      ar: "واجهة ويب لمشروع مدينة ذكية.",
+    },
+    description: {
+      fr: "Une interface web moderne pensée pour un projet de ville intelligente, claire et orientée données.",
+      en: "A modern web interface designed for a smart city project, clear and data-oriented.",
+      ar: "واجهة ويب عصرية مصممة لمشروع مدينة ذكية، واضحة وموجهة للبيانات.",
+    },
+    direction: {
+      fr: "Direction technologique et lisible : tableaux clairs, accents électriques, hiérarchie forte.",
+      en: "Technological, readable direction: clear tables, electric accents, strong hierarchy.",
+      ar: "اتجاه تقني ومقروء: جداول واضحة، لمسات كهربائية وترتيب قوي.",
+    },
+    deliverables: {
+      fr: ["Interface web", "Dashboard", "Design responsive"],
+      en: ["Web interface", "Dashboard", "Responsive design"],
+      ar: ["واجهة ويب", "لوحة تحكم", "تصميم متجاوب"],
+    },
+    tags: {
+      fr: ["Web", "Smart city", "Dashboard"],
+      en: ["Web", "Smart city", "Dashboard"],
+      ar: ["ويب", "مدينة ذكية", "لوحة تحكم"],
+    },
+  },
+
+  /* ───────────────── 4 PROJETS INVITATIONS ───────────────── */
+  {
+    slug: "invitation-mariage",
+    title: "Invitation Mariage Élégante",
+    category: "invitations",
+    available: true,
+    cover: "/portfolio/invitations/invitation_mariage.jpeg",
+    gallery: [
+      {
+        src: "/portfolio/invitations/invitation_mariage.jpeg",
+        alt: {
+          fr: "Invitation digitale de mariage élégante",
+          en: "Elegant digital wedding invitation",
+          ar: "دعوة زفاف رقمية أنيقة",
+        },
+      },
+    ],
+    tagline: {
+      fr: "Invitation digitale raffinée pour un mariage.",
+      en: "Refined digital invitation for a wedding.",
+      ar: "دعوة رقمية راقية لحفل زفاف.",
+    },
+    description: {
+      fr: "Une invitation digitale élégante conçue pour un mariage : typographie délicate, ornements fins et mise en page harmonieuse.",
+      en: "An elegant digital invitation designed for a wedding: delicate typography, fine ornaments and harmonious layout.",
+      ar: "دعوة رقمية أنيقة مصممة لحفل زفاف: خطوط رقيقة، زخارف ناعمة وتنسيق متناسق.",
+    },
+    direction: {
+      fr: "Direction romantique et raffinée : palette douce, dorures subtiles, composition centrée.",
+      en: "Romantic, refined direction: soft palette, subtle gold accents, centred composition.",
+      ar: "اتجاه رومانسي وراقي: لوحة ناعمة، لمسات ذهبية خفيفة وتركيبة مركزية.",
+    },
+    deliverables: {
+      fr: ["Invitation digitale", "Version mobile", "Fichier prêt à partager"],
+      en: ["Digital invitation", "Mobile version", "Ready-to-share file"],
+      ar: ["دعوة رقمية", "نسخة للهاتف", "ملف جاهز للمشاركة"],
+    },
+    tags: {
+      fr: ["Invitation", "Mariage", "Digital"],
+      en: ["Invitation", "Wedding", "Digital"],
+      ar: ["دعوة", "زفاف", "رقمي"],
+    },
+  },
+  {
+    slug: "invitation-anniversaire",
+    title: "Invitation Anniversaire Moderne",
+    category: "invitations",
+    available: true,
+    cover: "/portfolio/invitations/invitation_anniversaire.jpeg",
+    gallery: [
+      {
+        src: "/portfolio/invitations/invitation_anniversaire.jpeg",
+        alt: {
+          fr: "Invitation digitale d'anniversaire moderne",
+          en: "Modern digital birthday invitation",
+          ar: "دعوة عيد ميلاد رقمية عصرية",
+        },
+      },
+    ],
+    tagline: {
+      fr: "Invitation digitale moderne pour un anniversaire.",
+      en: "Modern digital invitation for a birthday.",
+      ar: "دعوة رقمية عصرية لعيد ميلاد.",
+    },
+    description: {
+      fr: "Une invitation digitale colorée et moderne pour un anniversaire, pensée pour être partagée facilement sur mobile.",
+      en: "A colourful, modern digital invitation for a birthday, designed to be shared easily on mobile.",
+      ar: "دعوة رقمية ملونة وعصرية لعيد ميلاد، مصممة للمشاركة بسهولة على الهاتف.",
+    },
+    direction: {
+      fr: "Direction joyeuse et contemporaine : couleurs vives, formes arrondies, typographie ludique.",
+      en: "Joyful, contemporary direction: bright colours, rounded shapes, playful typography.",
+      ar: "اتجاه مرح وعصري: ألوان زاهية، أشكال دائرية وخطوط مرحة.",
+    },
+    deliverables: {
+      fr: ["Invitation digitale", "Format story", "Fichier prêt à partager"],
+      en: ["Digital invitation", "Story format", "Ready-to-share file"],
+      ar: ["دعوة رقمية", "صيغة ستوري", "ملف جاهز للمشاركة"],
+    },
+    tags: {
+      fr: ["Invitation", "Anniversaire", "Digital"],
+      en: ["Invitation", "Birthday", "Digital"],
+      ar: ["دعوة", "عيد ميلاد", "رقمي"],
+    },
+  },
+  {
+    slug: "invitation-pro",
+    title: "Invitation à la cérémonie de remise des diplômes",
+    category: "invitations",
+    available: true,
+    cover: "/portfolio/invitations/Invitation à la cérémonie de remise des diplômes.png",
+    gallery: [
+      {
+        src: "/portfolio/invitations/Invitation à la cérémonie de remise des diplômes.png",
+        alt: {
+          fr: "Invitation à la cérémonie de remise des diplômes",
+          en: "Graduation ceremony invitation",
+          ar: "دعوة لحفل توزيع الشهادات",
+        },
+      },
+    ],
+    tagline: {
+      fr: "Invitation digitale sobre pour une cérémonie officielle.",
+      en: "Sober digital invitation for an official ceremony.",
+      ar: "دعوة رقمية بسيطة لحفل رسمي.",
+    },
+    description: {
+      fr: "Une invitation digitale professionnelle pour la cérémonie de remise des diplômes.",
+      en: "A professional digital invitation for a graduation ceremony.",
+      ar: "دعوة رقمية مهنية لحفل توزيع الشهادات.",
+    },
+    direction: {
+      fr: "Direction corporate et efficace : grille claire, typographie nette, accents discrets.",
+      en: "Corporate, effective direction: clear grid, crisp typography, subtle accents.",
+      ar: "اتجاه مهني وفعال: شبكة واضحة، خطوط نقية ولمسات خفيفة.",
+    },
+    deliverables: {
+      fr: ["Invitation digitale", "Version print", "Design responsive"],
+      en: ["Digital invitation", "Print version", "Responsive design"],
+      ar: ["دعوة رقمية", "نسخة للطباعة", "تصميم متجاوب"],
+    },
+    tags: {
+      fr: ["Invitation", "Corporate", "Événement"],
+      en: ["Invitation", "Corporate", "Event"],
+      ar: ["دعوة", "كوربوريت", "مناسبة"],
+    },
+  },
+  {
+    slug: "invitation-digital",
+    title: "Invitation Digitale pour l’ouverture d’AYA Coffeeshop",
+    category: "invitations",
+    available: true,
+    cover: "/portfolio/invitations/Invitation chic pour l’ouverture d’AYA Coffeeshop.png",
+    gallery: [
+      {
+        src: "/portfolio/invitations/Invitation chic pour l’ouverture d’AYA Coffeeshop.png",
+        alt: {
+          fr: "Invitation chic pour l’ouverture d’AYA Coffeeshop",
+          en: "Chic invitation for AYA Coffeeshop opening",
+          ar: "دعوة أنيقة لافتتاح AYA Coffeeshop",
+        },
+      },
+    ],
+    tagline: {
+      fr: "Invitation digitale animée pour l’ouverture d’AYA Coffeeshop.",
+      en: "Animated digital invitation for AYA Coffeeshop opening.",
+      ar: "دعوة رقمية متحركة لافتتاح AYA Coffeeshop.",
+    },
+    description: {
+      fr: "Une invitation digitale animée avec transitions douces et interactions, pensée pour un partage web ou WhatsApp.",
+      en: "An animated digital invitation with smooth transitions and interactions, built for web or WhatsApp sharing.",
+      ar: "دعوة رقمية متحركة بانتقالات ناعمة وتفاعلات، مصممة للمشاركة عبر الويب أو واتساب.",
+    },
+    direction: {
+      fr: "Direction moderne et fluide : animations légères, typographie élégante, palette cohérente.",
+      en: "Modern, fluid direction: light animations, elegant typography, coherent palette.",
+      ar: "اتجاه عصري وسلس: حركات خفيفة، خطوط أنيقة ولوحة متناسقة.",
+    },
+    deliverables: {
+      fr: ["Invitation animée", "Version web", "Format WhatsApp"],
+      en: ["Animated invitation", "Web version", "WhatsApp format"],
+      ar: ["دعوة متحركة", "نسخة ويب", "صيغة واتساب"],
+    },
+    tags: {
+      fr: ["Invitation", "Animation", "Digital"],
+      en: ["Invitation", "Animation", "Digital"],
+      ar: ["دعوة", "تحريك", "رقمي"],
+    },
   },
 ];
 
-/** Projects that can be shown publicly (real visuals available). */
 export const publishedProjects = projects.filter((project) => project.available);
 
-/** Published projects belonging to one portfolio category (used by services). */
 export function getPublishedByCategory(category: ProjectCategory) {
   return publishedProjects.filter((project) => project.category === category);
 }

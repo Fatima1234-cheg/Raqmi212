@@ -113,14 +113,15 @@ export function Logo({
 }: LogoProps) {
   return (
     <span className={`inline-flex items-center gap-3 ${className ?? ""}`}>
-      <LogoMark className={markClassName} />
+      <img src="/logoraqmi2.svg" alt="" className={markClassName} />
       <span className="flex flex-col leading-none">
         <span
+          dir="ltr"
           className={`font-display text-[19px] font-extrabold tracking-[-0.02em] text-cool ${
             wordClassName ?? ""
           }`}
         >
-          Raqmi<span className="text-electric">212</span>
+          Ra<span className="text-electric">ق</span>mi<span className="text-electric">212</span>
         </span>
         {showTagline ? (
           <span className="mt-1 font-display text-[9px] font-semibold uppercase tracking-[0.34em] text-lightblue/60">

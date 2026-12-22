@@ -10,12 +10,6 @@ type ProjectLightboxProps = {
   onClose: () => void;
 };
 
-/**
- * Full-screen gallery for a project: the cover plus every image in
- * `project.gallery`, with no detail page. Navigable with the arrow keys,
- * the on-screen controls and the thumbnails; closable with Escape or a click
- * on the backdrop.
- */
 export function ProjectLightbox({ project, onClose }: ProjectLightboxProps) {
   const { t, pick, dir } = useI18n();
   const reduce = useReducedMotion();
@@ -57,7 +51,6 @@ export function ProjectLightbox({ project, onClose }: ProjectLightboxProps) {
 
   const stop = (event: MouseEvent<HTMLElement>) => event.stopPropagation();
 
-  // In RTL the "next" control should point left.
   const NextIcon = dir === "rtl" ? ChevronLeft : ChevronRight;
   const PrevIcon = dir === "rtl" ? ChevronRight : ChevronLeft;
 
@@ -121,7 +114,7 @@ export function ProjectLightbox({ project, onClose }: ProjectLightboxProps) {
               type="button"
               onClick={() => go(-1)}
               aria-label={t.common.previous}
-              className="absolute start-2 top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full border border-lightblue/20 bg-midnight/70 text-cool backdrop-blur transition-colors hover:border-electric/50 hover:text-electric sm:start-6"
+              className="absolute start-3 top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full border border-lightblue/20 bg-midnight/80 text-cool backdrop-blur transition-colors hover:border-electric/60 hover:text-electric sm:start-6"
             >
               <PrevIcon className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -129,7 +122,7 @@ export function ProjectLightbox({ project, onClose }: ProjectLightboxProps) {
               type="button"
               onClick={() => go(1)}
               aria-label={t.common.next}
-              className="absolute end-2 top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full border border-lightblue/20 bg-midnight/70 text-cool backdrop-blur transition-colors hover:border-electric/50 hover:text-electric sm:end-6"
+              className="absolute end-3 top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full border border-lightblue/20 bg-midnight/80 text-cool backdrop-blur transition-colors hover:border-electric/60 hover:text-electric sm:end-6"
             >
               <NextIcon className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -137,9 +130,12 @@ export function ProjectLightbox({ project, onClose }: ProjectLightboxProps) {
         ) : null}
       </div>
 
-      {/* Points de pagination (carrousel) */}
+      {/* Points de pagination (style carrousel) */}
       {total > 1 ? (
-        <div className="flex justify-center gap-2 p-5" onClick={stop}>
+        <div
+          className="flex items-center justify-center gap-2.5 p-5 sm:p-6"
+          onClick={stop}
+        >
           {images.map((image, i) => {
             const active = i === index;
             return (
@@ -151,7 +147,7 @@ export function ProjectLightbox({ project, onClose }: ProjectLightboxProps) {
                 aria-current={active}
                 className={`h-2.5 rounded-full transition-all duration-300 ${
                   active
-                    ? "w-6 bg-electric"
+                    ? "w-7 bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,0.9)]"
                     : "w-2.5 bg-lightblue/30 hover:bg-lightblue/60"
                 }`}
               />

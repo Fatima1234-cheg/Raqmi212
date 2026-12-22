@@ -1,0 +1,45 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Raqmi212 — Think. Create. Connect.">
+  <defs>
+    <radialGradient id="ogbg" cx="78%" cy="14%" r="85%">
+      <stop offset="0%" stop-color="#174B68" />
+      <stop offset="45%" stop-color="#0B2137" />
+      <stop offset="100%" stop-color="#071426" />
+    </radialGradient>
+    <linearGradient id="ogcyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#79E8FF" />
+      <stop offset="100%" stop-color="#22C3F0" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#ogbg)" />
+  <g opacity="0.5" stroke="#A8C7D5" stroke-width="1">
+    <path d="M0 500 H1200 M0 540 H1200 M120 0 V630 M1080 0 V630" opacity="0.06" />
+  </g>
+
+  <g transform="translate(96 150) scale(0.86)">
+    <circle cx="120" cy="120" r="118" fill="#0A1B2E" stroke="rgba(168,199,213,0.28)" stroke-width="2" />
+    <g fill="none" stroke="#FFFFFF" stroke-width="23" stroke-linecap="square" stroke-linejoin="miter">
+      <path d="M74 170 V84 H124 A30 30 0 0 1 124 144 H74" />
+      <path d="M112 148 L148 171" />
+    </g>
+    <path d="M148 86 H196 V156" fill="none" stroke="url(#ogcyan)" stroke-width="21" stroke-linecap="square" stroke-linejoin="miter" />
+    <g fill="url(#ogcyan)">
+      <rect x="131" y="95" width="13" height="13" transform="rotate(45 137.5 101.5)" />
+      <rect x="150" y="95" width="13" height="13" transform="rotate(45 156.5 101.5)" />
+      <path fill-rule="evenodd" d="M150 116 a34 34 0 1 0 0 68 a34 34 0 1 0 0 -68 Z M150 133 a17 17 0 1 1 0 34 a17 17 0 1 1 0 -34 Z" />
+      <rect x="163" y="84" width="21" height="62" rx="2" />
+    </g>
+    <path d="M126 181 C116 193 106 199 93 199" fill="none" stroke="url(#ogcyan)" stroke-width="17" stroke-linecap="round" />
+  </g>
+
+  <text x="400" y="292" font-family="Montserrat, sans-serif" font-size="84" font-weight="800" fill="#F0F3F5" letter-spacing="-2">
+    Raqmi<tspan fill="#38E1FF">212</tspan>
+  </text>
+  <text x="404" y="356" font-family="Montserrat, sans-serif" font-size="26" font-weight="600" fill="#A8C7D5" letter-spacing="6">
+    THINK. CREATE. CONNECT.
+  </text>
+  <text x="404" y="418" font-family="Inter, sans-serif" font-size="22" font-weight="400" fill="#7FA6BC">
+    Agence créative digitale — Maroc
+  </text>
+  <path d="M404 452 H760" stroke="url(#ogcyan)" stroke-width="3" stroke-linecap="round" opacity="0.7" />
+</svg>

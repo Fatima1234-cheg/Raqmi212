@@ -1,26 +1,21 @@
-"use client";
-
 import { useId } from "react";
 
 type LogoMarkProps = {
   className?: string;
-  /** Renders the subtle outer ring used on dark backgrounds. */
   ring?: boolean;
   title?: string;
 };
 
 /**
- * Raqmi212 brand mark.
- *
- * Rebuilt as vector so it stays crisp at every size. The original artwork is
- * drop-in replaceable: swap `public/logo.svg` (used for `<img>`/favicon/OG) and
- * this component renders the same visual language in the app.
+ * Raqmi212 official mark, rebuilt as vector so it stays crisp at any size.
+ * The artwork (round navy badge, white "R", cyan bracket + Arabic numeral)
+ * mirrors the official logo without altering its proportions.
  */
 export function LogoMark({ className, ring = true, title = "Raqmi212" }: LogoMarkProps) {
-  const uid = useId().replace(/:/g, "");
-  const bgId = `raqmi-bg-${uid}`;
-  const cyanId = `raqmi-cyan-${uid}`;
-  const clipId = `raqmi-clip-${uid}`;
+  const uid = useId().replace(/[:]/g, "");
+  const bgId = `rb-${uid}`;
+  const cyId = `rc-${uid}`;
+  const clipId = `rcp-${uid}`;
 
   return (
     <svg
@@ -36,7 +31,7 @@ export function LogoMark({ className, ring = true, title = "Raqmi212" }: LogoMar
           <stop offset="36%" stopColor="#0E3B60" />
           <stop offset="100%" stopColor="#050F1E" />
         </radialGradient>
-        <linearGradient id={cyanId} x1="0%" y1="0%" x2="100%" y2="100%">
+        <linearGradient id={cyId} x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stopColor="#79E8FF" />
           <stop offset="100%" stopColor="#22C3F0" />
         </linearGradient>
@@ -48,7 +43,6 @@ export function LogoMark({ className, ring = true, title = "Raqmi212" }: LogoMar
       <g clipPath={`url(#${clipId})`}>
         <rect width="240" height="240" fill={`url(#${bgId})`} />
 
-        {/* Letter R */}
         <g
           fill="none"
           stroke="#FFFFFF"
@@ -60,24 +54,21 @@ export function LogoMark({ className, ring = true, title = "Raqmi212" }: LogoMar
           <path d="M112 148 L148 171" />
         </g>
 
-        {/* Cyan corner bracket */}
         <path
           d="M148 86 H196 V156"
           fill="none"
-          stroke={`url(#${cyanId})`}
+          stroke={`url(#${cyId})`}
           strokeWidth="21"
           strokeLinecap="square"
           strokeLinejoin="miter"
         />
 
-        {/* Accent diamonds */}
-        <g fill={`url(#${cyanId})`}>
+        <g fill={`url(#${cyId})`}>
           <rect x="131" y="95" width="13" height="13" transform="rotate(45 137.5 101.5)" />
           <rect x="150" y="95" width="13" height="13" transform="rotate(45 156.5 101.5)" />
         </g>
 
-        {/* Arabic-styled numeral curl */}
-        <g fill={`url(#${cyanId})`}>
+        <g fill={`url(#${cyId})`}>
           <path
             fillRule="evenodd"
             d="M150 116 a34 34 0 1 0 0 68 a34 34 0 1 0 0 -68 Z M150 133 a17 17 0 1 1 0 34 a17 17 0 1 1 0 -34 Z"
@@ -87,7 +78,7 @@ export function LogoMark({ className, ring = true, title = "Raqmi212" }: LogoMar
         <path
           d="M126 181 C116 193 106 199 93 199"
           fill="none"
-          stroke={`url(#${cyanId})`}
+          stroke={`url(#${cyId})`}
           strokeWidth="17"
           strokeLinecap="round"
         />
@@ -125,14 +116,14 @@ export function Logo({
       <LogoMark className={markClassName} />
       <span className="flex flex-col leading-none">
         <span
-          className={`font-montserrat text-[19px] font-extrabold tracking-[-0.02em] text-cold ${
+          className={`font-display text-[19px] font-extrabold tracking-[-0.02em] text-cool ${
             wordClassName ?? ""
           }`}
         >
-          Raqmi<span className="text-[#5FE0FF]">212</span>
+          Raqmi<span className="text-electric">212</span>
         </span>
         {showTagline ? (
-          <span className="mt-1 font-montserrat text-[9px] font-semibold uppercase tracking-[0.34em] text-light/60">
+          <span className="mt-1 font-display text-[9px] font-semibold uppercase tracking-[0.34em] text-lightblue/60">
             Think. Create. Connect.
           </span>
         ) : null}

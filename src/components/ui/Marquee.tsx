@@ -1,42 +1,32 @@
 type MarqueeProps = {
-  items: readonly string[];
-  /** Seconds for one full loop. */
-  speed?: number;
-  reverse?: boolean;
+  items: string[];
+  /** Separator glyph rendered between items. */
   separator?: string;
   className?: string;
-  itemClassName?: string;
 };
 
-/**
- * Infinite horizontal marquee.
- * The track holds the list twice and translates -50%, giving a seamless loop.
- * Animation is pure CSS so it also stops automatically for reduced-motion users.
- */
-export function Marquee({
-  items,
-  speed = 34,
-  reverse = false,
-  separator = "✳",
-  className,
-  itemClassName,
-}: MarqueeProps) {
-  const loop = [...items, ...items];
+/** Infinite horizontal marquee (duplicated track for a seamless loop). */
+export function Marquee({ items, separator = "•", className }: MarqueeProps) {
+  const loop = (
+    <div className="flex shrink-0 items-center">
+      {items.map((item, index) => (
+        <span key={`${item}-${index}`} className="flex items-center">
+          <span className="px-8 font-display text-[clamp(1.4rem,3.4vw,2.6rem)] font-extrabold uppercase tracking-[-0.01em] text-cool/90">
+            {item}
+          </span>
+          <span className="text-electric/70" aria-hidden="true">
+            {separator}
+          </span>
+        </span>
+      ))}
+    </div>
+  );
 
   return (
-    <div className={`mask-fade-x overflow-hidden ${className ?? ""}`} aria-hidden="true">
-      <div
-        className={`marquee-track ${reverse ? "marquee-track-reverse" : ""}`}
-        style={{ animationDuration: `${speed}s` }}
-      >
-        {loop.map((item, index) => (
-          <span key={`${item}-${index}`} className="flex items-center">
-            <span className={itemClassName ?? "font-montserrat text-[clamp(1.6rem,3.4vw,2.9rem)] font-extrabold uppercase tracking-[-0.02em]"}>
-              {item}
-            </span>
-            <span className="mx-6 text-cyan/60 sm:mx-9">{separator}</span>
-          </span>
-        ))}
+    <div className={`marquee-mask overflow-hidden ${className ?? ""}`} aria-hidden="true">
+      <div className="marquee-track">
+        {loop}
+        {loop}
       </div>
     </div>
   );

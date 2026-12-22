@@ -1,8 +1,6 @@
-"use client";
-
 import { motion, useScroll, useSpring } from "framer-motion";
 
-/** Thin cyan reading-progress bar pinned under the header. */
+/** Thin cyan reading-progress bar pinned under the navigation. */
 export function ScrollProgress() {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -15,7 +13,7 @@ export function ScrollProgress() {
     <motion.div
       aria-hidden="true"
       style={{ scaleX }}
-      className="fixed left-0 top-0 z-[70] h-[2px] w-full origin-left bg-[linear-gradient(90deg,#174B68,#5FE0FF,#A8C7D5)]"
+      className="fixed inset-x-0 top-0 z-[60] h-[2px] origin-left bg-gradient-to-r from-electric via-cyan to-steel"
     />
   );
 }

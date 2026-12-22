@@ -1,253 +1,303 @@
-import { img, type ImageSize } from "@/lib/images";
+import type { L, LL } from "@/i18n/locale";
 
-/**
- * DEMO PORTFOLIO ENTRIES
- * ----------------------
- * These entries are clearly identifiable placeholders built around the visual
- * directions provided by the agency. No real client, result or testimonial is
- * invented here: the copy only describes the design scope.
- *
- * To publish real work: duplicate an entry, replace `title`, `description`,
- * `caseStudy` and point `image` to a local file, e.g. "/work/my-project/cover.jpg".
- */
-
-export const workCategories = [
-  { slug: "all", label: "All Projects" },
-  { slug: "web", label: "Web Development" },
-  { slug: "branding", label: "Branding & Graphic Design" },
-  { slug: "social", label: "Social Media" },
-  { slug: "invitations", label: "Invitations" },
-  { slug: "cards", label: "Business Cards" },
-] as const;
-
-export type WorkCategory =
-  | "web"
-  | "branding"
-  | "social"
-  | "invitations"
-  | "cards";
+export type ProjectCategory = "web" | "graphic" | "social" | "invitations" | "cards";
 
 export type Project = {
-  id: string;
+  slug: string;
+  /** Brand / project name — a proper noun, identical in every language. */
   title: string;
-  category: WorkCategory;
-  categoryLabel: string;
-  tagline: string;
-  description: string;
-  tags: string[];
-  image: string;
-  imageSize: ImageSize;
-  gallery: { src: string; alt: string; size: ImageSize }[];
-  caseStudy: {
-    context: string;
-    direction: string;
-    scope: string[];
-  };
-  /** Marks entries that still use placeholder visuals. */
-  isPlaceholder: boolean;
+  category: ProjectCategory;
+  /**
+   * Only projects with real visuals are published. Set `available: true`
+   * once the images exist in `public/portfolio/<slug>/`.
+   */
+  available: boolean;
+  cover: string;
+  gallery: { src: string; alt: L }[];
+  tagline: L;
+  description: L;
+  direction: L;
+  deliverables: LL;
+  tags: LL;
 };
 
+/**
+ * ─────────────────────────────────────────────────────────────
+ * CENTRALIZED PROJECT DATA
+ * ─────────────────────────────────────────────────────────────
+ * Add a new project by appending an object below — no component change
+ * is required. Drop its images in `public/portfolio/<slug>/` and switch
+ * `available` to `true`.
+ *
+ * Every published entry is a *concept project*: nothing here claims a paid
+ * client, a testimonial or a business result.
+ */
 export const projects: Project[] = [
   {
-    id: "aya-coffeeshop-identity",
-    title: "AYA Coffeeshop",
-    category: "branding",
-    categoryLabel: "Branding & Graphic Design",
-    tagline: "Identity system for a coffee house",
-    description:
-      "A warm, botanical identity direction built around a cup mark, a deep green palette and a gold accent line.",
-    tags: ["Logo", "Identity", "Print"],
-    image: img(
-      "Elegant coffee shop brand identity presentation, deep green and cream business cards with gold foil cup logo, kraft paper texture, coffee beans, soft daylight, premium branding mockup photography",
-      "landscape_4_3"
-    ),
-    imageSize: "landscape_4_3",
+    slug: "nun-coffee",
+    title: "NŪN Coffee",
+    category: "graphic",
+    available: true,
+    cover: "/portfolio/nun-coffee/cover.jpg",
     gallery: [
       {
-        src: img(
-          "Coffee shop brand guidelines sheet, cup logo variants on deep green background, gold typography specimen, minimal layout",
-          "landscape_4_3"
-        ),
-        alt: "AYA Coffeeshop — logo study placeholder",
-        size: "landscape_4_3",
+        src: "/portfolio/nun-coffee/01.jpg",
+        alt: {
+          fr: "Affiche publicitaire NŪN Coffee",
+          en: "NŪN Coffee advertising poster",
+          ar: "ملصق إعلاني NŪN Coffee",
+        },
+      },
+      {
+        src: "/portfolio/nun-coffee/02.jpg",
+        alt: {
+          fr: "Menu du coffee shop NŪN Coffee",
+          en: "NŪN Coffee shop menu",
+          ar: "منيو قهوة NŪN Coffee",
+        },
+      },
+      {
+        src: "/portfolio/nun-coffee/03.jpg",
+        alt: {
+          fr: "Support de communication NŪN Coffee",
+          en: "NŪN Coffee communication material",
+          ar: "دعامة تواصل NŪN Coffee",
+        },
       },
     ],
-    caseStudy: {
-      context:
-        "A coffee house needed a visual language that could live on signage, packaging, print and social media without losing its character.",
-      direction:
-        "We worked a botanical, warm direction: a cup mark with a leaf, a deep green primary, cream surfaces and a thin gold line as the signature detail.",
-      scope: ["Logo & symbol", "Colour system", "Typography", "Print collateral"],
+    tagline: {
+      fr: "Concept d'identité pour un coffee shop premium marocain.",
+      en: "Identity concept for a premium Moroccan coffee shop.",
+      ar: "مفهوم هوية لقهوة مغربية premium.",
     },
-    isPlaceholder: true,
+    description: {
+      fr: "Un projet conceptuel pour un coffee shop marocain haut de gamme : affiches publicitaires, menus et supports de communication, réunis autour d'une même direction graphique.",
+      en: "A concept project for an upscale Moroccan coffee shop: advertising posters, menus and communication materials, tied together by one graphic direction.",
+      ar: "مشروع تصوري لقهوة مغربية راقية: ملصقات إعلانية، منيوهات ودعائم تواصل، مجموعين فاتجاه غرافيكي واحد.",
+    },
+    direction: {
+      fr: "Une direction chaleureuse et contemporaine : typographie affirmée, matières naturelles et une palette terreuse rehaussée d'un accent clair pour garder de la fraîcheur.",
+      en: "A warm, contemporary direction: assertive typography, natural textures and an earthy palette lifted by a light accent to stay fresh.",
+      ar: "اتجاه دافي وعصري: خطوط قوية، مواد طبيعية ولوحة ترابية مع لمسة فاتحة باش تبقى منعشة.",
+    },
+    deliverables: {
+      fr: ["Affiches publicitaires", "Menus", "Supports de communication"],
+      en: ["Advertising posters", "Menus", "Communication materials"],
+      ar: ["ملصقات إعلانية", "منيوهات", "دعائم تواصل"],
+    },
+    tags: {
+      fr: ["Design graphique", "Print", "Direction artistique"],
+      en: ["Graphic Design", "Print", "Art direction"],
+      ar: ["تصميم غرافيك", "طباعة", "اتجاه فني"],
+    },
   },
   {
-    id: "simo-coffee-campaign",
-    title: "SIMO COFFEE",
+    slug: "simo-coffee-truck",
+    title: "SIMO COFFEE TRUCK",
     category: "social",
-    categoryLabel: "Social Media",
-    tagline: "Product campaign visuals",
-    description:
-      "High-energy beverage visuals composed for social feeds: splash dynamics, warm tones and a clear product hero.",
-    tags: ["Art direction", "Social", "Visual"],
-    image: img(
-      "Cinematic iced coffee splash advertising visual, chocolate cream drink with flying coffee beans and chocolate pieces, warm bronze studio background, dramatic rim light, luxury beverage product photography",
-      "portrait_16_9"
-    ),
-    imageSize: "portrait_16_9",
+    available: true,
+    cover: "/portfolio/simo-coffee-truck/cover.jpg",
     gallery: [
       {
-        src: img(
-          "Beverage social media post layout, iced coffee hero image with minimal typography overlay on dark warm background, editorial advertising design",
-          "square"
-        ),
-        alt: "SIMO COFFEE — campaign layout placeholder",
-        size: "square",
+        src: "/portfolio/simo-coffee-truck/01.jpg",
+        alt: {
+          fr: "Visuel produit SIMO COFFEE TRUCK",
+          en: "SIMO COFFEE TRUCK product visual",
+          ar: "صورة منتج SIMO COFFEE TRUCK",
+        },
+      },
+      {
+        src: "/portfolio/simo-coffee-truck/02.jpg",
+        alt: {
+          fr: "Composition publicitaire SIMO COFFEE TRUCK",
+          en: "SIMO COFFEE TRUCK advertising composition",
+          ar: "تركيبة إشهارية SIMO COFFEE TRUCK",
+        },
+      },
+      {
+        src: "/portfolio/simo-coffee-truck/03.jpg",
+        alt: {
+          fr: "Format promotionnel SIMO COFFEE TRUCK",
+          en: "SIMO COFFEE TRUCK promotional format",
+          ar: "صيغة ترويجية SIMO COFFEE TRUCK",
+        },
       },
     ],
-    caseStudy: {
-      context:
-        "The product needed scroll-stopping visuals for a social-first audience that reacts to texture, motion and colour.",
-      direction:
-        "A cinematic direction: frozen splash moments, saturated caramel tones and one clear product hero per composition.",
-      scope: ["Art direction", "Key visuals", "Feed layouts", "Post formats"],
+    tagline: {
+      fr: "Concepts publicitaires pour un produit café.",
+      en: "Advertising concepts for a coffee product.",
+      ar: "مفاهيم إشهارية لمنتج قهوة.",
     },
-    isPlaceholder: true,
+    description: {
+      fr: "Des concepts publicitaires créatifs avec des compositions produit dynamiques et des visuels promotionnels pensés pour les réseaux sociaux.",
+      en: "Creative advertising concepts with dynamic product compositions and promotional visuals built for social media.",
+      ar: "مفاهيم إشهارية إبداعية بتركيبات منتج ديناميكية وصور ترويجية مصممة للشبكات الاجتماعية.",
+    },
+    direction: {
+      fr: "Une direction cinématographique : composition en apesanteur, textures gourmandes et lumière sculptée pour rendre le produit irrésistible et arrêter le scroll.",
+      en: "A cinematic direction: floating composition, appetising textures and sculpted lighting to make the product irresistible and stop the scroll.",
+      ar: "اتجاه سينمائي: تركيبة طايرة، textures شهية وإضاءة منحوتة باش المنتج يجذب ويوقف السكرول.",
+    },
+    deliverables: {
+      fr: ["Visuels produit", "Posts réseaux sociaux", "Formats promotionnels"],
+      en: ["Product visuals", "Social media posts", "Promotional formats"],
+      ar: ["صور المنتج", "منشورات الشبكات", "صيغ ترويجية"],
+    },
+    tags: {
+      fr: ["Réseaux sociaux", "Direction artistique", "Retouche"],
+      en: ["Social Media", "Art direction", "Retouching"],
+      ar: ["شبكات اجتماعية", "اتجاه فني", "تعديل الصور"],
+    },
   },
   {
-    id: "social-content-system",
-    title: "Social Content System",
+    slug: "social-media-management",
+    title: "Social Media Management",
     category: "social",
-    categoryLabel: "Social Media",
-    tagline: "Grid, rhythm and content pillars",
-    description:
-      "A structured content system: defined pillars, a repeatable grid and templates that keep a feed consistent month after month.",
-    tags: ["Strategy", "Templates", "Content"],
-    image: img(
-      "Bright lavender studio scene, 3d glossy social media icons flowing from a purple bucket, floating strategy cards and content pillars, laptop, playful premium digital marketing visual",
-      "landscape_16_9"
-    ),
-    imageSize: "landscape_16_9",
+    available: true,
+    cover: "/portfolio/social-media-management/cover.jpg",
     gallery: [
       {
-        src: img(
-          "Social media feed grid mockup on smartphone screens, cohesive purple and white content layout, clean minimal presentation on light background",
-          "square"
-        ),
-        alt: "Social content system — feed grid placeholder",
-        size: "square",
+        src: "/portfolio/social-media-management/01.jpg",
+        alt: {
+          fr: "Visuel de campagne réseaux sociaux",
+          en: "Social media campaign visual",
+          ar: "صورة حملة للشبكات الاجتماعية",
+        },
+      },
+      {
+        src: "/portfolio/social-media-management/02.jpg",
+        alt: {
+          fr: "Grille de contenu Instagram",
+          en: "Instagram content grid",
+          ar: "شبكة محتوى إنستغرام",
+        },
+      },
+      {
+        src: "/portfolio/social-media-management/03.jpg",
+        alt: {
+          fr: "Format post et story",
+          en: "Post and story format",
+          ar: "صيغة منشور وستوري",
+        },
       },
     ],
-    caseStudy: {
-      context:
-        "Publishing regularly only works when the visual rules are simple enough to repeat every week.",
-      direction:
-        "We defined content pillars, a grid rhythm and a template kit so every post stays on-brand without redesigning from scratch.",
-      scope: ["Content pillars", "Grid system", "Template kit", "Calendar"],
+    tagline: {
+      fr: "Visuels de campagne pour une offre de contenu digital.",
+      en: "Campaign visuals for a digital content offer.",
+      ar: "صور حملة لعرض محتوى رقمي.",
     },
-    isPlaceholder: true,
+    description: {
+      fr: "Des visuels de campagne qui mettent en scène les services de contenu et de gestion de réseaux sociaux : grid, piliers de contenu et formats récurrents.",
+      en: "Campaign visuals staging content and social media management services: grid, content pillars and recurring formats.",
+      ar: "صور حملة كتعرض خدمات المحتوى وإدارة الشبكات: grid، محاور المحتوى وصيغ متكررة.",
+    },
+    direction: {
+      fr: "Une direction colorée et ludique qui rend tangibles les notions d'audience, de contenu et de croissance, sans tomber dans l'illustration générique.",
+      en: "A colourful, playful direction that makes audience, content and growth tangible, without falling into generic illustration.",
+      ar: "اتجاه ملون ومرح كيخلي مفاهيم الجمهور، المحتوى والنمو ملموسة، بلا ما نطيحو فرسم عام.",
+    },
+    deliverables: {
+      fr: ["Visuels de campagne", "Grille de contenu", "Formats posts et stories"],
+      en: ["Campaign visuals", "Content grid", "Post and story formats"],
+      ar: ["صور الحملة", "شبكة المحتوى", "صيغ منشورات وستوري"],
+    },
+    tags: {
+      fr: ["Réseaux sociaux", "Contenu", "Campagne"],
+      en: ["Social Media", "Content", "Campaign"],
+      ar: ["شبكات اجتماعية", "محتوى", "حملة"],
+    },
   },
   {
-    id: "grand-opening-invitation",
-    title: "Grand Opening Invitation",
+    slug: "invitations-concept",
+    title: "Digital Invitations",
     category: "invitations",
-    categoryLabel: "Invitations",
-    tagline: "Arched event invitation",
-    description:
-      "An engraved-look invitation with script typography, an arched frame and structured event details.",
-    tags: ["Invitation", "Typography", "Event"],
-    image: img(
-      "Arched grand opening invitation card on marble table with green coffee cup, white flowers, gold frame details, script headline, warm cinematic light, premium stationery photography",
-      "portrait_4_3"
-    ),
-    imageSize: "portrait_4_3",
-    gallery: [
-      {
-        src: img(
-          "Set of elegant event invitation cards, wedding and opening designs, cream paper with green and gold typography, flat lay on linen, natural light",
-          "landscape_4_3"
-        ),
-        alt: "Invitation suite — placeholder",
-        size: "landscape_4_3",
-      },
-    ],
-    caseStudy: {
-      context:
-        "An opening event needed an invitation that felt considered and matched the brand's warm identity.",
-      direction:
-        "An arched composition, script display type for the headline and a strict, readable block for the practical details.",
-      scope: ["Invitation layout", "Typography", "Detail icons", "Print & digital"],
+    available: false,
+    cover: "/portfolio/invitations-concept/cover.jpg",
+    gallery: [],
+    tagline: {
+      fr: "Invitations digitales élégantes (bientôt).",
+      en: "Elegant digital invitations (coming soon).",
+      ar: "دعوات رقمية أنيقة (قريبا).",
     },
-    isPlaceholder: true,
+    description: {
+      fr: "Catégorie en préparation : mariages, anniversaires et événements professionnels.",
+      en: "Category in preparation: weddings, birthdays and professional events.",
+      ar: "فئة فالتحضير: عراس، عيد الميلاد ومناسبات مهنية.",
+    },
+    direction: {
+      fr: "Une direction à définir avec les visuels réels.",
+      en: "Direction to be defined with the real visuals.",
+      ar: "الاتجاه غادي يتحدد مع الصور الحقيقية.",
+    },
+    deliverables: { fr: [], en: [], ar: [] },
+    tags: { fr: [], en: [], ar: [] },
   },
   {
-    id: "business-card-suite",
-    title: "Business Card Suite",
+    slug: "business-cards-concept",
+    title: "Business Cards",
     category: "cards",
-    categoryLabel: "Business Cards",
-    tagline: "Two-sided card & QR panel",
-    description:
-      "A two-sided card design: brand mark and mood on one side, contact details and a QR panel on the other.",
-    tags: ["Business card", "Print", "Stationery"],
-    image: img(
-      "Luxury business card mockup, deep green and cream two sided cards with gold foil coffee logo, QR code panel, held over warm neutral surface, macro print photography",
-      "landscape_4_3"
-    ),
-    imageSize: "landscape_4_3",
-    gallery: [
-      {
-        src: img(
-          "Stack of premium printed business cards with edge detail, gold foil accents on dark green stock, studio macro photography, soft shadows",
-          "landscape_4_3"
-        ),
-        alt: "Business card suite — placeholder",
-        size: "landscape_4_3",
-      },
-    ],
-    caseStudy: {
-      context:
-        "The card has to carry the whole identity in a pocket-sized format and stay readable at arm's length.",
-      direction:
-        "Clear hierarchy, generous margins, a tactile colour contrast between the two sides and a scannable QR panel.",
-      scope: ["Card design", "Print files", "Finish guidance", "QR panel"],
+    available: false,
+    cover: "/portfolio/business-cards-concept/cover.jpg",
+    gallery: [],
+    tagline: {
+      fr: "Cartes de visite professionnelles (bientôt).",
+      en: "Professional business cards (coming soon).",
+      ar: "كارت visite احترافية (قريبا).",
     },
-    isPlaceholder: true,
+    description: {
+      fr: "Catégorie en préparation : cartes imprimées, digitales et avec QR code.",
+      en: "Category in preparation: printed, digital and QR code cards.",
+      ar: "فئة فالتحضير: كارت مطبوعة، رقمية ومع QR code.",
+    },
+    direction: {
+      fr: "Une direction à définir avec les visuels réels.",
+      en: "Direction to be defined with the real visuals.",
+      ar: "الاتجاه غادي يتحدد مع الصور الحقيقية.",
+    },
+    deliverables: { fr: [], en: [], ar: [] },
+    tags: { fr: [], en: [], ar: [] },
   },
   {
-    id: "corporate-website-concept",
-    title: "Corporate Website Concept",
+    slug: "web-concept",
+    title: "Web Development",
     category: "web",
-    categoryLabel: "Web Development",
-    tagline: "Responsive marketing website",
-    description:
-      "A responsive website concept: structured sections, strong typography and a clean conversion path.",
-    tags: ["Website", "Responsive", "UI"],
-    image: img(
-      "Modern dark navy website interface displayed on laptop and smartphone, blue and cyan accent lighting, minimal corporate web design mockup on a dark desk",
-      "landscape_4_3"
-    ),
-    imageSize: "landscape_4_3",
-    gallery: [
-      {
-        src: img(
-          "Website design system presentation, dark UI components, buttons and typography scale arranged on a navy grid, clean web design board",
-          "landscape_4_3"
-        ),
-        alt: "Corporate website concept — placeholder",
-        size: "landscape_4_3",
-      },
-    ],
-    caseStudy: {
-      context:
-        "A service company needed a website that explains its offer quickly on mobile and still feels premium on desktop.",
-      direction:
-        "A section-based structure with generous spacing, one clear action per screen and a typography scale built for scanning.",
-      scope: ["UX structure", "UI design", "Responsive build", "SEO basics"],
+    available: false,
+    cover: "/portfolio/web-concept/cover.jpg",
+    gallery: [],
+    tagline: {
+      fr: "Sites web et landing pages (bientôt).",
+      en: "Websites and landing pages (coming soon).",
+      ar: "مواقع وصفحات هبوط (قريبا).",
     },
-    isPlaceholder: true,
+    description: {
+      fr: "Catégorie en préparation : sites vitrines, landing pages et e-commerce.",
+      en: "Category in preparation: showcase websites, landing pages and e-commerce.",
+      ar: "فئة فالتحضير: مواقع تعريفية، صفحات هبوط ومتاجر.",
+    },
+    direction: {
+      fr: "Une direction à définir avec les visuels réels.",
+      en: "Direction to be defined with the real visuals.",
+      ar: "الاتجاه غادي يتحدد مع الصور الحقيقية.",
+    },
+    deliverables: { fr: [], en: [], ar: [] },
+    tags: { fr: [], en: [], ar: [] },
   },
 ];
 
-export function getProject(id: string) {
-  return projects.find((project) => project.id === id);
+/** Projects that can be shown publicly (real visuals available). */
+export const publishedProjects = projects.filter((project) => project.available);
+
+export type ProjectFilter = "all" | ProjectCategory;
+
+export const projectFilters: ProjectFilter[] = [
+  "all",
+  "web",
+  "graphic",
+  "social",
+  "invitations",
+  "cards",
+];
+
+export function getProject(slug: string) {
+  return projects.find((project) => project.slug === slug);
 }

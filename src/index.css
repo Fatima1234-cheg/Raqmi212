@@ -1,0 +1,245 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ────────────────────────────────────────────────────────────
+   Raqmi212 — Design tokens
+   ──────────────────────────────────────────────────────────── */
+:root {
+  --midnight: #071426;
+  --deep: #102b45;
+  --petrol: #174b68;
+  --steel: #397d98;
+  --lightblue: #a8c7d5;
+  --cool: #f0f3f5;
+  --electric: #38e1ff;
+
+  --nav-h: 76px;
+  --edge: clamp(1.25rem, 5vw, 5rem);
+}
+
+@layer base {
+  * {
+    border-color: rgba(168, 199, 213, 0.12);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-midnight text-cool/85 font-body antialiased;
+    overflow-x: hidden;
+  }
+
+  /* Arabic / Darija typography */
+  html[dir="rtl"] body {
+    font-family: "Noto Kufi Arabic", "Inter", Tahoma, sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-cool;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: rgba(56, 225, 255, 0.28);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--electric);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* Slim, brand-tinted scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #050f1e;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(#174b68, #0d2036);
+    border-radius: 10px;
+    border: 2px solid #050f1e;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #397d98;
+  }
+}
+
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: 1360px;
+    margin-inline: auto;
+    padding-inline: var(--edge);
+  }
+
+  .eyebrow {
+    @apply font-display text-[11px] font-semibold uppercase tracking-label text-electric/90;
+  }
+
+  .display-xl {
+    @apply font-display font-extrabold leading-[0.95] tracking-[-0.03em];
+    font-size: clamp(2.5rem, 7.2vw, 6.2rem);
+  }
+
+  .display-lg {
+    @apply font-display font-extrabold leading-[1.02] tracking-[-0.025em];
+    font-size: clamp(2rem, 5.4vw, 4rem);
+  }
+
+  .display-md {
+    @apply font-display font-bold leading-[1.08] tracking-[-0.02em];
+    font-size: clamp(1.5rem, 3.2vw, 2.4rem);
+  }
+
+  .display-sm {
+    @apply font-display font-bold leading-tight tracking-[-0.015em];
+    font-size: clamp(1.15rem, 2vw, 1.5rem);
+  }
+
+  .lead {
+    @apply text-lightblue/85;
+    font-size: clamp(1rem, 1.35vw, 1.2rem);
+    line-height: 1.7;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full font-display text-sm font-semibold transition-all duration-300 select-none;
+    padding: 0.95rem 1.7rem;
+  }
+
+  .btn-primary {
+    @apply btn text-midnight;
+    background: linear-gradient(120deg, #79e8ff, #38e1ff 45%, #397d98);
+    box-shadow: 0 12px 40px -14px rgba(56, 225, 255, 0.7);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 18px 60px -12px rgba(56, 225, 255, 0.85);
+    transform: translateY(-2px);
+  }
+
+  .btn-ghost {
+    @apply btn text-cool;
+    background: rgba(240, 243, 245, 0.04);
+    border: 1px solid rgba(168, 199, 213, 0.22);
+    backdrop-filter: blur(8px);
+  }
+  .btn-ghost:hover {
+    border-color: rgba(56, 225, 255, 0.6);
+    background: rgba(56, 225, 255, 0.08);
+    transform: translateY(-2px);
+  }
+
+  .glass {
+    background: linear-gradient(
+      160deg,
+      rgba(23, 75, 104, 0.28),
+      rgba(7, 20, 38, 0.55)
+    );
+    border: 1px solid rgba(168, 199, 213, 0.14);
+    backdrop-filter: blur(14px);
+  }
+
+  .hairline {
+    height: 1px;
+    background: linear-gradient(
+      to right,
+      transparent,
+      rgba(168, 199, 213, 0.35),
+      transparent
+    );
+  }
+
+  /* Animated underline link */
+  .link-underline {
+    position: relative;
+  }
+  .link-underline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    width: 100%;
+    height: 1px;
+    background: var(--electric);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .link-underline:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  /* Infinite marquee */
+  .marquee-mask {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 12%,
+      #000 88%,
+      transparent
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 12%,
+      #000 88%,
+      transparent
+    );
+  }
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 34s linear infinite;
+  }
+  .marquee-track:hover {
+    animation-play-state: paused;
+  }
+}
+
+@layer utilities {
+  .text-stroke {
+    -webkit-text-stroke: 1px rgba(168, 199, 213, 0.35);
+    color: transparent;
+  }
+  .glow-cyan {
+    box-shadow: 0 0 0 1px rgba(56, 225, 255, 0.4),
+      0 0 40px -6px rgba(56, 225, 255, 0.45);
+  }
+  .bg-noise {
+    background-image: radial-gradient(
+        rgba(168, 199, 213, 0.05) 1px,
+        transparent 1px
+      );
+    background-size: 22px 22px;
+  }
+}
+
+/* ────────────────────────────────────────────────────────────
+   Reduced motion — respect the user's preference
+   ──────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .marquee-track {
+    animation: none !important;
+  }
+}

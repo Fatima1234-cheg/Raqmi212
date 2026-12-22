@@ -1,122 +1,239 @@
-import { img, type ImageSize } from "@/lib/images";
+import {
+  CreditCard,
+  Globe,
+  Mail,
+  Palette,
+  Share2,
+  type LucideIcon,
+} from "lucide-react";
+import type { L, LL } from "@/i18n/locale";
+
+export type ServiceSlug =
+  | "web-development"
+  | "graphic-design"
+  | "social-media"
+  | "digital-invitations"
+  | "business-cards";
 
 export type Service = {
+  slug: ServiceSlug;
   number: string;
-  slug: string;
-  title: string;
-  short: string;
-  description: string;
-  deliverables: string[];
-  image: string;
-  imageSize: ImageSize;
-  /** Accent colour used for the service identity (badge, glow, hover state). */
+  icon: LucideIcon;
+  /** Brand accent used for the service identity (badge, glow, hover). */
   accent: string;
+  title: L;
+  short: L;
+  description: L;
+  offerings: LL;
 };
 
 export const services: Service[] = [
   {
-    number: "01",
     slug: "web-development",
-    title: "Web Development",
-    short: "Modern, responsive and professional websites for businesses and brands.",
-    description:
-      "We design and build fast, responsive websites that represent brands properly online: clear structure, careful typography and a layout that adapts to every screen. Every build is engineered for performance, accessibility and easy content updates.",
-    deliverables: [
-      "Website design & UI",
-      "Responsive front-end build",
-      "Performance & SEO setup",
-      "Analytics-ready structure",
-    ],
-    image: img(
-      "Cinematic product shot of a modern responsive website displayed on a laptop, desktop monitor and smartphone on a dark navy desk, deep blue and cyan rim lighting, minimal premium tech studio, editorial photography, high detail",
-      "landscape_4_3"
-    ),
-    imageSize: "landscape_4_3",
-    accent: "#397D98",
+    number: "01",
+    icon: Globe,
+    accent: "#38E1FF",
+    title: {
+      fr: "Développement Web",
+      en: "Web Development",
+      ar: "تطوير المواقع",
+    },
+    short: {
+      fr: "Des sites modernes, responsives et professionnels pour les entreprises et les marques.",
+      en: "Modern, responsive and professional websites for businesses and brands.",
+      ar: "مواقع عصرية، متجاوبة واحترافية للشركات والماركات.",
+    },
+    description: {
+      fr: "Nous concevons et développons des sites rapides et responsives qui représentent correctement une marque en ligne : structure claire, typographie soignée et mise en page adaptée à chaque écran.",
+      en: "We design and build fast, responsive websites that represent a brand properly online: clear structure, careful typography and a layout that adapts to every screen.",
+      ar: "كنصممو وكنطورو مواقع سريعة ومتجاوبة كتمثل الماركة بشكل صحيح أونلاين: بنية واضحة، خطوط مدروسة وتصميم كيتأقلم مع كل شاشة.",
+    },
+    offerings: {
+      fr: [
+        "Sites vitrines",
+        "Landing pages",
+        "Sites e-commerce",
+        "Design responsive",
+      ],
+      en: [
+        "Showcase websites",
+        "Landing pages",
+        "E-commerce websites",
+        "Responsive design",
+      ],
+      ar: [
+        "مواقع تعريفية",
+        "صفحات هبوط",
+        "متاجر إلكترونية",
+        "تصميم متجاوب",
+      ],
+    },
   },
   {
+    slug: "graphic-design",
     number: "02",
-    slug: "graphic-design-branding",
-    title: "Graphic Design & Branding",
-    short: "Creative visual identities, logos, branded content and graphic design.",
-    description:
-      "We create visual identities that hold together everywhere: a logo system, a colour palette, typography rules and brand assets. The result is a coherent language that makes a brand recognizable at first glance.",
-    deliverables: [
-      "Logo & mark design",
-      "Colour palette & typography",
-      "Brand guidelines",
-      "Stationery & print assets",
-    ],
-    image: img(
-      "Flat lay brand identity presentation board on a dark surface, logo sheets, colour palette swatches in blue and cyan tones, typography specimen, business stationery mockups, premium design studio photography, top down view",
-      "landscape_4_3"
-    ),
-    imageSize: "landscape_4_3",
+    icon: Palette,
     accent: "#5FE0FF",
+    title: {
+      fr: "Design Graphique",
+      en: "Graphic Design",
+      ar: "التصميم الغرافيكي",
+    },
+    short: {
+      fr: "Supports visuels, identités et documents imprimés pensés pour votre marque.",
+      en: "Visual assets, identities and printed documents designed for your brand.",
+      ar: "دعائم بصرية، هويات ووثائق مطبوعة مصممة للماركة ديالك.",
+    },
+    description: {
+      fr: "Nous produisons les supports qui font vivre une marque au quotidien : affiches, flyers, brochures, menus et visuels promotionnels, avec une direction graphique cohérente.",
+      en: "We produce the assets that keep a brand alive day to day: posters, flyers, brochures, menus and promotional visuals, with one coherent graphic direction.",
+      ar: "كننتجو الدعائم اللي كتخلي الماركة حية كل نهار: ملصقات، flyers، brochures، منيوهات وصور ترويجية، باتجاه غرافيكي متناسق.",
+    },
+    offerings: {
+      fr: [
+        "Affiches publicitaires",
+        "Flyers et brochures",
+        "Menus de restaurant",
+        "Visuels promotionnels",
+        "Développement d'identité existante",
+      ],
+      en: [
+        "Advertising posters",
+        "Flyers and brochures",
+        "Restaurant menus",
+        "Promotional visuals",
+        "Developing an existing identity",
+      ],
+      ar: [
+        "ملصقات إعلانية",
+        "flyers و brochures",
+        "منيوهات المطاعم",
+        "صور ترويجية",
+        "تطوير الهوية الموجودة",
+      ],
+    },
   },
   {
+    slug: "social-media",
     number: "03",
-    slug: "social-media-management",
-    title: "Social Media Management",
-    short: "Helping brands develop a consistent and attractive digital presence.",
-    description:
-      "We plan and produce the content that keeps a brand alive on social platforms: a defined visual grid, a content rhythm and a tone of voice that matches the brand. Consistency over noise.",
-    deliverables: [
-      "Content strategy & planning",
-      "Post & story design",
-      "Feed art direction",
-      "Monthly content calendar",
-    ],
-    image: img(
-      "Vibrant lavender and purple creative scene, hand pouring social media platform icons from a purple bucket, floating content strategy cards, 3d glossy icons, laptop with growth chart, playful premium digital marketing visual, soft studio lighting",
-      "portrait_4_3"
-    ),
-    imageSize: "portrait_4_3",
+    icon: Share2,
     accent: "#A8C7D5",
+    title: {
+      fr: "Réseaux Sociaux",
+      en: "Social Media",
+      ar: "الشبكات الاجتماعية",
+    },
+    short: {
+      fr: "Du contenu cohérent et attractif pour faire grandir votre présence digitale.",
+      en: "Consistent, attractive content that grows your digital presence.",
+      ar: "محتوى متناسق وجذاب باش يكبّر الحضور الرقمي ديالك.",
+    },
+    description: {
+      fr: "Nous planifions et produisons le contenu qui garde une marque active : une grille visuelle définie, un rythme de publication et un ton qui correspond à l'identité.",
+      en: "We plan and produce the content that keeps a brand active: a defined visual grid, a publishing rhythm and a tone that matches the identity.",
+      ar: "كنخططو وكننتجو المحتوى اللي كيخلي الماركة نشيطة: شبكة بصرية محددة، إيقاع نشر ونبرة كتمشي مع الهوية.",
+    },
+    offerings: {
+      fr: [
+        "Design de contenu",
+        "Posts et stories Instagram",
+        "Carrousels",
+        "Planification et gestion de contenu",
+      ],
+      en: [
+        "Social media content design",
+        "Instagram posts and stories",
+        "Carousels",
+        "Content planning and management",
+      ],
+      ar: [
+        "تصميم المحتوى",
+        "منشورات وستوري إنستغرام",
+        "Carousels",
+        "التخطيط وإدارة المحتوى",
+      ],
+    },
   },
   {
+    slug: "digital-invitations",
     number: "04",
-    slug: "invitations-design",
-    title: "Invitations Design",
-    short: "Elegant and personalized digital invitations for special occasions and events.",
-    description:
-      "We design invitations with personality — for openings, weddings, birthdays and private events. Typography, layout and finishing details are treated with the same care as a full brand project.",
-    deliverables: [
-      "Event invitation design",
-      "Wedding & ceremony suites",
-      "Opening & launch invitations",
-      "Print & digital formats",
-    ],
-    image: img(
-      "Elegant arched event invitation card standing on a marble surface next to a green coffee cup and white flowers, gold accents, script typography, warm natural light, premium stationery mockup photography",
-      "portrait_4_3"
-    ),
-    imageSize: "portrait_4_3",
-    accent: "#F0F3F5",
+    icon: Mail,
+    accent: "#397D98",
+    title: {
+      fr: "Invitations Digitales",
+      en: "Digital Invitations",
+      ar: "الدعوات الرقمية",
+    },
+    short: {
+      fr: "Des invitations élégantes et personnalisées pour vos occasions spéciales.",
+      en: "Elegant, personalized invitations for your special occasions.",
+      ar: "دعوات أنيقة ومخصصة للمناسبات الخاصة ديالك.",
+    },
+    description: {
+      fr: "Nous créons des invitations avec du caractère : mariages, anniversaires et événements professionnels, en typographie, mise en page et finitions soignées.",
+      en: "We create invitations with character: weddings, birthdays and professional events, with considered typography, layout and finishing.",
+      ar: "كنصممو دعوات فيها شخصية: عراس، عيد الميلاد ومناسبات مهنية، بخطوط وتصميم ولمسات مدروسة.",
+    },
+    offerings: {
+      fr: [
+        "Invitations de mariage",
+        "Invitations d'anniversaire",
+        "Événements professionnels",
+        "Invitations digitales personnalisées",
+      ],
+      en: [
+        "Wedding invitations",
+        "Birthday invitations",
+        "Professional events",
+        "Personalized digital invitations",
+      ],
+      ar: [
+        "دعوات العراس",
+        "دعوات عيد الميلاد",
+        "مناسبات مهنية",
+        "دعوات رقمية مخصصة",
+      ],
+    },
   },
   {
-    number: "05",
     slug: "business-cards",
-    title: "Business Cards",
-    short: "Professional and creative business card designs that reflect each brand's identity.",
-    description:
-      "A business card is often the first physical contact with a brand. We design cards that carry the identity properly — considered layout, readable hierarchy and a finish that feels premium in hand.",
-    deliverables: [
-      "Card design (front & back)",
-      "Print-ready files",
-      "Finish & paper guidance",
-      "Stationery coordination",
-    ],
-    image: img(
-      "Premium business card mockup set on a warm neutral desk, deep green and cream cards with gold foil details, QR code panel, coffee beans and soft shadow, luxury stationery product photography, shallow depth of field",
-      "landscape_4_3"
-    ),
-    imageSize: "landscape_4_3",
+    number: "05",
+    icon: CreditCard,
     accent: "#174B68",
+    title: {
+      fr: "Cartes de Visite",
+      en: "Business Cards",
+      ar: "كارت visite",
+    },
+    short: {
+      fr: "Des cartes de visite professionnelles qui reflètent l'identité de votre marque.",
+      en: "Professional business cards that reflect your brand identity.",
+      ar: "كارت visite احترافية كتعكس هوية الماركة ديالك.",
+    },
+    description: {
+      fr: "La carte de visite est souvent le premier contact physique avec une marque. Nous concevons des cartes lisibles, hiérarchisées et prêtes à imprimer.",
+      en: "A business card is often the first physical contact with a brand. We design cards that are readable, well hierarchized and print-ready.",
+      ar: "كارت visite غالبا أول تواصل مادي مع الماركة. كنصممو كروت واضحة، منظمة وواجدة للطباعة.",
+    },
+    offerings: {
+      fr: [
+        "Design de carte professionnelle",
+        "Cartes de visite digitales",
+        "Cartes avec QR code",
+      ],
+      en: [
+        "Professional card design",
+        "Digital business cards",
+        "QR code business cards",
+      ],
+      ar: [
+        "تصميم كارت احترافي",
+        "كارت visite رقمية",
+        "كارت مع QR code",
+      ],
+    },
   },
 ];
-
-export const serviceOptions = services.map((service) => service.title);
 
 export function getService(slug: string) {
   return services.find((service) => service.slug === slug);

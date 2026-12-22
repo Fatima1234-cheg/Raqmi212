@@ -1,45 +1,43 @@
-"use client";
-
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion, type Variants } from "framer-motion";
 import type { ReactNode } from "react";
-import { EASE } from "@/lib/motion";
 
 type RevealProps = {
   children: ReactNode;
   className?: string;
-  /** Delay in seconds. */
   delay?: number;
-  /** Vertical travel in pixels. */
+  /** Vertical offset before the reveal. */
   y?: number;
-  duration?: number;
   once?: boolean;
-  amount?: number;
 };
 
-/**
- * Scroll-triggered reveal. Collapses to a plain fade (no travel) when the user
- * asked for reduced motion.
- */
-export function Reveal({
-  children,
-  className,
-  delay = 0,
-  y = 30,
-  duration = 0.75,
-  once = true,
-  amount = 0.25,
-}: RevealProps) {
+/** Scroll-triggered reveal that fades content in as it enters the viewport. */
+export function Reveal({ children, className, delay = 0, y = 26, once = true }: RevealProps) {
   const reduce = useReducedMotion();
+
+  if (reduce) {
+    return <div className={className}>{children}</div>;
+  }
 
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y: reduce ? 0 : y }}
+      initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once, amount }}
-      transition={{ duration: reduce ? 0.2 : duration, ease: EASE, delay: reduce ? 0 : delay }}
+      viewport={{ once, margin: "-12% 0px -12% 0px" }}
+      transition={{ duration: 0.75, delay, ease: [0.16, 1, 0.3, 1] }}
     >
       {children}
     </motion.div>
   );
 }
+
+/** Stagger container + item variants for lists of revealed elements. */
+export const staggerParent: Variants = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.08, delayChildren: 0.05 } },
+};
+
+export const staggerChild: Variants = {
+  hidden: { opacity: 0, y: 22 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] } },
+};

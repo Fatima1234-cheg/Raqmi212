@@ -1,155 +1,195 @@
-"use client";
-
-import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Sparkles } from "lucide-react";
-import { LogoMark } from "@/components/brand/Logo";
-import { AnimatedBackground } from "@/components/ui/AnimatedBackground";
-import { ScrollIndicator } from "@/components/ui/ScrollIndicator";
-import { EASE, maskUp, staggerParent } from "@/lib/motion";
-import { site } from "@/lib/site";
+import { ArrowUpRight, MousePointerClick } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/Button";
+import { MoroccanPattern } from "@/components/ui/MoroccanPattern";
+import { site } from "@/data/site";
 import { services } from "@/data/services";
+import { useI18n } from "@/i18n/LanguageProvider";
 
-function Word({ children, className }: { children: string; className?: string }) {
+/** Layered, slow-drifting digital waves behind the hero. */
+function Waves({ animate }: { animate: boolean }) {
   return (
-    <span className="inline-block overflow-hidden pb-[0.08em] align-bottom">
-      <motion.span variants={maskUp} className={`inline-block ${className ?? ""}`}>
-        {children}
-        <span className="inline-block w-[0.22em]" />
-      </motion.span>
-    </span>
+    <div className="pointer-events-none absolute inset-0 overflow-hidden">
+      <svg
+        className="absolute inset-x-0 bottom-0 h-[62%] w-full"
+        viewBox="0 0 1440 600"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id="wave-a" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#174B68" stopOpacity="0.55" />
+            <stop offset="100%" stopColor="#071426" stopOpacity="0.1" />
+          </linearGradient>
+          <linearGradient id="wave-b" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="#38E1FF" stopOpacity="0.28" />
+            <stop offset="60%" stopColor="#397D98" stopOpacity="0.12" />
+            <stop offset="100%" stopColor="#071426" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+
+        <motion.path
+          fill="url(#wave-a)"
+          initial={false}
+          animate={animate ? { y: [0, -18, 0] } : undefined}
+          transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
+          d="M0 360 C 240 300 360 430 600 380 C 840 330 960 460 1200 400 C 1320 372 1400 396 1440 380 L1440 600 L0 600 Z"
+        />
+        <motion.path
+          fill="url(#wave-b)"
+          initial={false}
+          animate={animate ? { y: [0, 16, 0] } : undefined}
+          transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
+          d="M0 440 C 260 380 420 500 680 450 C 940 400 1100 520 1440 440 L1440 600 L0 600 Z"
+        />
+      </svg>
+
+      {/* Cinematic blue lighting */}
+      <div className="absolute -top-40 right-[-10%] h-[520px] w-[520px] rounded-full bg-electric/12 blur-[130px] animate-pulse-soft" />
+      <div className="absolute bottom-[-15%] left-[-5%] h-[420px] w-[420px] rounded-full bg-steel/20 blur-[120px]" />
+    </div>
   );
 }
 
-const floatingLabels = services.map((service) => service.title);
-
-export function Hero() {
-  const reduce = useReducedMotion();
+/** Floating service labels orbiting the hero copy. */
+function FloatingChips({ animate }: { animate: boolean }) {
+  const { pick } = useI18n();
+  const chips = [
+    { label: pick(services[0].title), top: "18%", side: "right-[4%]", delay: 0.6 },
+    { label: pick(services[2].title), top: "52%", side: "right-[10%]", delay: 0.8 },
+    { label: pick(services[3].title), top: "78%", side: "right-[2%]", delay: 1 },
+  ];
 
   return (
-    <section className="relative flex min-h-[100svh] items-center overflow-hidden pb-20 pt-32 sm:pt-36">
-      <AnimatedBackground />
-
-      <div className="container-x relative">
-        <div className="grid items-center gap-16 lg:grid-cols-[1.12fr_0.88fr] lg:gap-10">
-          <div>
-            <motion.span
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, ease: EASE }}
-              className="inline-flex items-center gap-3 rounded-full border border-light/15 bg-deep/30 px-4 py-2 backdrop-blur-md"
-            >
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full rounded-full bg-[#5FE0FF] opacity-70 animate-ping" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#5FE0FF]" />
-              </span>
-              <span className="font-montserrat text-[10px] font-semibold uppercase tracking-[0.26em] text-light/75">
-                Creative Digital Agency · {site.location}
-              </span>
-            </motion.span>
-
-            <motion.h1
-              variants={staggerParent(0.075, 0.18)}
-              initial="hidden"
-              animate="show"
-              className="display display-xl mt-8 text-cold"
-            >
-              <span className="block">
-                <Word>Your</Word>
-                <Word>Digital</Word>
-                <Word>Presence.</Word>
-              </span>
-              <span className="mt-1 block text-gradient">
-                <Word>Reimagined.</Word>
-              </span>
-            </motion.h1>
-
-            <motion.p
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, ease: EASE, delay: 0.75 }}
-              className="mt-8 max-w-xl text-[15px] leading-relaxed text-light/80 sm:text-[17px]"
-            >
-              We transform ideas into meaningful digital experiences through creativity, design and
-              technology.
-            </motion.p>
-
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, ease: EASE, delay: 0.9 }}
-              className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center"
-            >
-              <Link href="/contact" className="btn-primary group w-full sm:w-auto">
-                Let&apos;s Start a Project
-                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-              </Link>
-              <Link href="/work" className="btn-outline group w-full sm:w-auto">
-                Explore Our Work
-                <Sparkles className="h-4 w-4 text-[#5FE0FF]" />
-              </Link>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 1, delay: 1.15 }}
-              className="mt-14 flex flex-wrap items-center gap-x-10 gap-y-6"
-            >
-              <ScrollIndicator />
-              <p className="font-inter text-[15px]" dir="rtl" lang="ar">
-                <span className="text-light/85">{site.message}</span>
-              </p>
-            </motion.div>
-          </div>
-
-          {/* Visual composition ------------------------------------ */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.92 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1.1, ease: EASE, delay: 0.35 }}
-            className="relative mx-auto hidden aspect-square w-full max-w-[460px] lg:block"
+    <div className="pointer-events-none absolute inset-0 hidden xl:block" aria-hidden="true">
+      {chips.map((chip) => (
+        <motion.span
+          key={chip.label}
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: chip.delay, duration: 0.7 }}
+          style={{ top: chip.top }}
+          className={`absolute ${chip.side}`}
+        >
+          <span
+            className={`glass inline-flex items-center gap-2 rounded-full px-4 py-2 font-display text-[11px] font-semibold uppercase tracking-[0.14em] text-cool/80 ${
+              animate ? "animate-float" : ""
+            }`}
           >
-            <div
-              aria-hidden="true"
-              className="absolute inset-[6%] rounded-full bg-[conic-gradient(from_120deg,rgba(95,224,255,0.35),rgba(23,75,104,0.15),rgba(95,224,255,0.35))] blur-2xl animate-[spin_26s_linear_infinite]"
-            />
-            <div className="absolute inset-[10%] rounded-full border border-light/12" />
-            <div className="absolute inset-[18%] rounded-full border border-dashed border-cyan/20 animate-[spin_48s_linear_infinite_reverse]" />
+            <span className="h-1.5 w-1.5 rounded-full bg-electric" />
+            {chip.label}
+          </span>
+        </motion.span>
+      ))}
+    </div>
+  );
+}
 
-            <div className="absolute inset-0 flex items-center justify-center">
-              <div className="relative">
-                {!reduce ? (
-                  <span className="absolute inset-0 rounded-full border border-cyan/25 animate-pulse-ring" />
-                ) : null}
-                <LogoMark className="h-40 w-40 animate-float-slow drop-shadow-[0_25px_60px_rgba(34,195,240,0.35)]" />
-              </div>
-            </div>
+export function Hero() {
+  const { t } = useI18n();
+  const reduce = useReducedMotion();
+  const animate = !reduce;
 
-            {floatingLabels.map((label, index) => {
-              const positions = [
-                "left-0 top-[14%]",
-                "right-[-4%] top-[30%]",
-                "left-[-6%] bottom-[26%]",
-                "right-[2%] bottom-[12%]",
-                "left-[24%] bottom-[-2%]",
-              ];
-              return (
+  const words = t.hero.line2.split(" ");
+  const stagger = 0.06;
+
+  return (
+    <section className="relative isolate flex min-h-[100svh] items-center overflow-hidden pt-[var(--nav-h)]">
+      <Waves animate={animate} />
+      <MoroccanPattern className="pointer-events-none absolute inset-0 opacity-[0.045]" />
+      <FloatingChips animate={animate} />
+
+      <div className="shell relative z-10 py-20">
+        <motion.div
+          initial={animate ? { opacity: 0, y: 14 } : false}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="flex items-center gap-3"
+        >
+          <span className="h-px w-10 bg-electric/60" />
+          <span className="eyebrow">{t.hero.eyebrow}</span>
+        </motion.div>
+
+        <h1 className="mt-7 display-xl max-w-[15ch]">
+          <motion.span
+            className="block"
+            initial={animate ? { opacity: 0, y: 22 } : false}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.1 }}
+          >
+            {t.hero.line1}
+          </motion.span>
+          <span className="mt-2 block">
+            {words.map((word, index) => (
+              <span key={`${word}-${index}`} className="inline-block overflow-hidden align-bottom">
                 <motion.span
-                  key={label}
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.7, ease: EASE, delay: 0.8 + index * 0.12 }}
-                  className={`absolute ${positions[index]} glass rounded-full px-4 py-2 font-montserrat text-[10px] font-semibold uppercase tracking-[0.18em] text-light/80`}
-                  style={{ animation: `float-slow ${9 + index}s ease-in-out infinite`, animationDelay: `-${index * 1.2}s` }}
+                  className="inline-block bg-gradient-to-r from-[#79E8FF] via-electric to-steel bg-clip-text text-transparent"
+                  initial={animate ? { y: "110%" } : false}
+                  animate={{ y: "0%" }}
+                  transition={{
+                    duration: 0.8,
+                    delay: 0.28 + index * stagger,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
                 >
-                  {label}
+                  {word}&nbsp;
                 </motion.span>
-              );
-            })}
-          </motion.div>
-        </div>
+              </span>
+            ))}
+          </span>
+        </h1>
+
+        <motion.p
+          dir="rtl"
+          lang="ar"
+          className="mt-6 font-arabic text-xl text-lightblue/90 sm:text-2xl"
+          initial={animate ? { opacity: 0 } : false}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.7, delay: 0.7 }}
+        >
+          {t.hero.arabic}
+        </motion.p>
+
+        <motion.p
+          className="lead mt-6 max-w-2xl"
+          initial={animate ? { opacity: 0, y: 16 } : false}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.8 }}
+        >
+          {t.hero.description}
+        </motion.p>
+
+        <motion.div
+          className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center"
+          initial={animate ? { opacity: 0, y: 16 } : false}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.95 }}
+        >
+          <Button to="/portfolio" variant="primary">
+            {t.hero.ctaPrimary}
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </Button>
+          <Button to="/contact" variant="ghost">
+            <MousePointerClick className="h-4 w-4 text-electric" aria-hidden="true" />
+            {t.hero.ctaSecondary}
+          </Button>
+        </motion.div>
       </div>
+
+      {/* Scroll indicator */}
+      <div className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 sm:flex">
+        <span className="font-display text-[10px] font-semibold uppercase tracking-label text-lightblue/50">
+          {t.common.scroll}
+        </span>
+        <span className="relative grid h-9 w-[22px] place-items-start rounded-full border border-lightblue/25 pt-1.5">
+          <span className="h-2 w-1 rounded-full bg-electric animate-scroll-dot" />
+        </span>
+      </div>
+
+      <span className="sr-only">
+        <Link to="/contact">{site.email}</Link>
+      </span>
     </section>
   );
 }

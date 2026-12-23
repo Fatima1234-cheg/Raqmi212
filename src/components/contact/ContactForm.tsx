@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { AlertTriangle, CheckCircle2, Loader2, Mail, Send } from "lucide-react";
 import { services } from "@/data/services";
 import { mailtoLink, site } from "@/data/site";
+import { CONTACT_COLLECTION, getDb, isFirebaseConfigured } from "@/lib/firebase";
 import { useI18n } from "@/i18n/LanguageProvider";
 
 type Status = "idle" | "sending" | "success" | "error" | "fallback";
@@ -28,9 +29,10 @@ const EMPTY: Values = {
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 /**
- * Real delivery provider, read from environment variables.
- * - Formspree:  VITE_FORMSPREE_FORM_ID
- * - Web3Forms:  VITE_WEB3FORMS_ACCESS_KEY
+ * Delivery targets, in order of priority:
+ * 1. Firebase / Firestore  — primary database (VITE_FIREBASE_*)
+ * 2. Formspree             — optional fallback (VITE_FORMSPREE_FORM_ID)
+ * 3. Web3Forms             — optional fallback (VITE_WEB3FORMS_ACCESS_KEY)
  * When none is configured the form never claims success: it shows a clearly
  * labelled email fallback instead.
  */
@@ -46,12 +48,13 @@ function getProvider():
 }
 
 export function ContactForm() {
-  const { t, pick } = useI18n();
+  const { t, pick, locale } = useI18n();
   const [values, setValues] = useState<Values>(EMPTY);
   const [errors, setErrors] = useState<Partial<Record<keyof Values, string>>>({});
   const [status, setStatus] = useState<Status>("idle");
 
   const provider = getProvider();
+  const canDeliver = isFirebaseConfigured || provider !== null;
 
   function update<K extends keyof Values>(key: K, value: string) {
     setValues((prev) => ({ ...prev, [key]: value }));
@@ -74,6 +77,38 @@ export function ContactForm() {
     event.preventDefault();
     if (!validate()) return;
 
+    const payload = {
+      name: values.name,
+      email: values.email,
+      business: values.business,
+      service: values.service,
+      budget: values.budget,
+      message: values.message,
+    };
+
+    // 1) Firebase / Firestore — the contact database.
+    if (isFirebaseConfigured) {
+      setStatus("sending");
+      try {
+        const db = await getDb();
+        if (!db) throw new Error("Firestore unavailable");
+        const { addDoc, collection, serverTimestamp } = await import(
+          "firebase/firestore"
+        );
+        await addDoc(collection(db, CONTACT_COLLECTION), {
+          ...payload,
+          locale,
+          createdAt: serverTimestamp(),
+        });
+        setValues(EMPTY);
+        setStatus("success");
+      } catch {
+        setStatus("error");
+      }
+      return;
+    }
+
+    // 2) Optional HTTP fallback providers.
     if (!provider) {
       setStatus("fallback");
       return;
@@ -81,15 +116,7 @@ export function ContactForm() {
 
     setStatus("sending");
     try {
-      const payload = {
-        name: values.name,
-        email: values.email,
-        business: values.business,
-        service: values.service,
-        budget: values.budget,
-        message: values.message,
-        _subject: `Nouvelle demande — ${values.service}`,
-      };
+      const subject = `Nouvelle demande — ${values.service}`;
 
       const endpoint =
         provider.kind === "formspree"
@@ -98,8 +125,8 @@ export function ContactForm() {
 
       const body =
         provider.kind === "formspree"
-          ? payload
-          : { ...payload, access_key: provider.key };
+          ? { ...payload, _subject: subject }
+          : { ...payload, _subject: subject, access_key: provider.key };
 
       const response = await fetch(endpoint, {
         method: "POST",
@@ -239,7 +266,7 @@ export function ContactForm() {
           )}
         </button>
 
-        {!provider ? (
+        {!canDeliver ? (
           <p className="text-xs text-lightblue/55">{t.contact.form.fallbackTitle}</p>
         ) : null}
       </div>
